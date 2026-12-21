@@ -1,35 +1,42 @@
 import classNames from "classnames";
-import { forwardRef } from "react";
-import Icon from "@/components/Icon";
+import { useId } from "react";
+import Icon from "./Icon";
 import styles from "./RadioButton.module.scss";
 
-type Props = React.HTMLAttributes<HTMLDivElement> & {
-	error?: React.ReactNode;
-	inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
+type Props = Omit<React.ComponentProps<"input">, "type"> & {
+	error?: boolean | string;
 };
 
-const RadioButton = forwardRef<HTMLDivElement, Props>(
-	({ children, className, error = false, inputProps, ...props }, ref) => (
-		<div ref={ref} className={classNames(className, styles.wrapper)} {...props}>
+const RadioButton = ({ children, className, error, id, ...props }: Props) => {
+	const generatedId = useId();
+	const inputId = id ?? generatedId;
+	const errorTextId = `${inputId}-error-text`;
+	const hasErrorText = typeof error === "string" && error !== "";
+
+	return (
+		<div className={styles.wrapper}>
 			<label className={styles.label}>
-				<div className={styles.box}>
+				<span className={styles.box}>
 					<input
-						{...inputProps}
-						className={classNames(inputProps?.className, styles.input, !!error && styles.inputError)}
-						type={inputProps?.type ?? "radio"}
+						aria-describedby={hasErrorText ? errorTextId : undefined}
+						aria-invalid={Boolean(error) || undefined}
+						className={classNames(className, styles.input, error && styles.inputError)}
+						id={inputId}
+						type="radio"
+						{...props}
 					/>
-					<div className={styles.check} />
-				</div>
-				<p className={styles.text}>{children}</p>
+					<span className={styles.mark} />
+				</span>
+				<span className={styles.text}>{children}</span>
 			</label>
-			{error && (
-				<div className={styles.error}>
+			{hasErrorText && (
+				<div className={styles.errorText} id={errorTextId}>
 					<Icon className={styles.errorIcon} icon="functional.attentionFilledRed" />
-					<span className={styles.errorText}>{error}</span>
+					{error}
 				</div>
 			)}
 		</div>
-	),
-);
+	);
+};
 
 export default RadioButton;
