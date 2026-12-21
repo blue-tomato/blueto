@@ -1,6 +1,5 @@
 import classNames from "classnames";
 import { forwardRef, useCallback, useLayoutEffect, useRef, useState } from "react";
-import Button from "@/components/Button";
 import styles from "./ProductTileVertical.module.scss";
 import Color from "./shared/Color";
 import Price from "./shared/Price";
@@ -194,8 +193,8 @@ const ProductTileVertical = forwardRef<HTMLAnchorElement, Props>(
 					{sizes.length > 0 && (
 						<div ref={sizesRef} className={classNames(styles.swatchContainer, { [styles.expanded]: isSizesExpanded })}>
 							{(isSizesExpanded ? sizes : sizes.slice(0, visibleSizesCount)).map((s, index) => (
-								<Button
-									variant="tertiary-grey"
+								<button
+									type="button"
 									className={styles.sizeButton}
 									key={index}
 									onClick={(e) => {
@@ -205,7 +204,7 @@ const ProductTileVertical = forwardRef<HTMLAnchorElement, Props>(
 									}}
 								>
 									{s.label}
-								</Button>
+								</button>
 							))}
 							{!isSizesExpanded && remainingSizes > 0 && (
 								<button

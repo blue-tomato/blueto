@@ -1,11 +1,26 @@
 @use "@/index.module.scss" as *;
 
 .button {
+  display: flex;
+  align-items: center;
   min-height: 38px;
   padding: 0 $space-16;
+  border: 0;
   background-color: $white;
+  cursor: pointer;
 
   @include font-14-b;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  &:disabled {
+    background-color: $grey-3;
+    color: $white;
+    cursor: not-allowed;
+    opacity: 1;
+  }
 }
 
 .small {
