@@ -13,6 +13,7 @@ There are no tests. Before calling work done:
 ## Workflow
 
 - `develop` is the working branch. Pull requests into it are merged first; what a review finds is fixed afterwards in commits on `develop`, not sent back as review comments.
+- After a push, watch the GitHub Actions run for the pushed commit until it finishes (`gh run list --branch <branch> --limit 1`, then `gh run watch <id> --exit-status`) and fix what fails: the local checks do not cover a clean `npm ci` on Linux.
 - Releasing (the version bump and the pull request from `develop` into `main`, whose push publishes npm, Storybook and a GitHub release) happens only when the owner asks for it.
 
 ## Design sources
