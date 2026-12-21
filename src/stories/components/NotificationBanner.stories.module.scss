@@ -7,10 +7,6 @@
   }
 }
 
-.text {
-  @include font-16-b;
-}
-
 .description {
   @include font-14;
   color: $grey-2;
