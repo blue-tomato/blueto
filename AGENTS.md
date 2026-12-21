@@ -57,7 +57,7 @@ dprint and oxlint settle formatting and lint. Beyond them:
 
 - `.storybook/theme.ts` spells out its token colours as hex, because Storybook's manager bundle cannot import SCSS.
 - The favicon is the tomato, copied to `.storybook/favicon.svg`: BLUETO's planet exists only as a raster that blurs at 16 px, and Storybook takes a favicon only from a file named `favicon.svg`.
-- `.storybook/manager.ts` rewrites the tab title's `⋅ Storybook` ending to `⋅ BLUETO`, because Storybook writes that ending on every navigation and has no setting for it.
+- `.storybook/manager.ts` rewrites Storybook's name in the tab title to BLUETO, because Storybook writes it on every navigation and has no setting for it.
 - Storybook loads Open Sans itself; the library leaves the font to the shop.
 
 ## Dependencies

@@ -9,7 +9,7 @@ addons.setConfig({
 });
 
 const brandTitle = () => {
-	const title = document.title.replace(/ ⋅ Storybook$/, " ⋅ BLUETO");
+	const title = document.title.replace(/(^| ⋅ )Storybook$/, "$1BLUETO");
 
 	if (title !== document.title) document.title = title;
 };
