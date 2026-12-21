@@ -6,7 +6,7 @@
   background-color: $white;
   color: $grey-1;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     padding: $space-48 $space-24;
   }
 }
@@ -18,25 +18,26 @@
 .inner {
   margin: 0 auto;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     max-width: 756px;
   }
 }
 
 .headline {
-  @include font-20-b;
   margin: 0 0 $space-16;
   text-align: center;
 
-  @media (min-width: 768px) {
+  @include font-20-b;
+
+  @include mediaQuery(s) {
     margin-bottom: $space-24;
   }
 }
 
 .list {
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .item {
@@ -54,7 +55,6 @@
 }
 
 .trigger {
-  @include font-14-b;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,10 +64,12 @@
   padding: $space-16 0;
   border: 0;
   background: none;
-  cursor: pointer;
   text-align: left;
+  cursor: pointer;
 
-  @media (min-width: 768px) {
+  @include font-14-b;
+
+  @include mediaQuery(s) {
     @include font-16-b;
   }
 }
@@ -77,10 +79,14 @@
   width: 16px;
   height: auto;
   transition: transform 0.2s ease;
-}
 
-.open .icon {
-  transform: rotate(180deg);
+  .open & {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .panel {
@@ -88,20 +94,29 @@
   grid-template-rows: 0fr;
   visibility: hidden;
   transition: grid-template-rows 0.2s ease, visibility 0.2s;
+
+  .open & {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
-.open .panel {
-  grid-template-rows: 1fr;
-  visibility: visible;
-}
-
-.panel-inner {
+.panelInner {
   overflow: hidden;
 }
 
 .content {
-  @include font-12;
   padding: 0 $space-32 $space-16 0;
+
+  @include font-12;
+
+  @include mediaQuery(s) {
+    @include font-14;
+  }
 
   > :first-child {
     margin-top: 0;
@@ -109,16 +124,5 @@
 
   > :last-child {
     margin-bottom: 0;
-  }
-
-  @media (min-width: 768px) {
-    @include font-14;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .icon,
-  .panel {
-    transition: none;
   }
 }
