@@ -50,7 +50,7 @@ const Docs: StoryMeta<typeof Accordion> = {
 		headlineLevel: {
 			control: "radio",
 			options: [2, 3, 4],
-			description: "Heading level of the headline. The questions get this level + 1.",
+			description: "Heading level of the headline. The questions get this level + 1, or this level without a headline.",
 		},
 		items: {
 			description: "Questions and answers. `content` is a `ReactNode`, thus you can use links and lists.",

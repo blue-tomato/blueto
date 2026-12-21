@@ -1,126 +1,172 @@
 import classNames from "classnames";
-import { forwardRef, useEffect, useId, useMemo, useRef, useState } from "react";
+import { forwardRef, type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
 import Icon from "../Icon";
 import styles from "./index.module.scss";
 
 type IconProp = React.ComponentProps<typeof Icon>["icon"];
 
 type Option = {
+	icon?: IconProp;
 	label: string;
 	value: string;
-	icon?: IconProp;
 };
 
 type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> & {
-	options: Option[];
-	value?: string;
-	defaultValue?: string;
-	onChange?: (value: string) => void;
-	placeholder?: string;
 	color?: "default" | "black" | "grey";
-	size?: "large" | "small";
-	icon?: IconProp;
+	defaultValue?: string;
 	disabled?: boolean;
+	icon?: IconProp;
+	label: string;
+	onChange?: (value: string) => void;
+	options: Option[];
+	placeholder?: string;
+	size?: "large" | "small";
+	value?: string;
 };
 
 const Dropdown = forwardRef<HTMLDivElement, Props>(
 	(
 		{
-			options,
-			value,
-			defaultValue,
-			onChange,
-			placeholder = "Dropdown Text",
-			color = "default",
-			size = "large",
-			icon,
-			disabled = false,
 			className,
+			color = "default",
+			defaultValue,
+			disabled = false,
+			icon,
+			label,
+			onChange,
+			options,
+			placeholder = label,
+			size = "large",
+			value,
 			...props
 		},
 		ref,
 	) => {
-		const listId = useId();
-		const wrapperRef = useRef<HTMLDivElement>(null);
+		const id = useId();
+		const listboxId = `${id}-listbox`;
+		const optionId = (index: number) => `${id}-option-${index}`;
+		const listboxRef = useRef<HTMLDivElement>(null);
 		const [open, setOpen] = useState(false);
+		const [activeIndex, setActiveIndex] = useState(0);
 		const [internalValue, setInternalValue] = useState(defaultValue);
 
 		const isControlled = value !== undefined;
 		const selectedValue = isControlled ? value : internalValue;
-		const selectedOption = useMemo(
-			() => options.find((option) => option.value === selectedValue),
-			[options, selectedValue],
-		);
+		const selectedIndex = options.findIndex((option) => option.value === selectedValue);
+		const selectedOption = selectedIndex === -1 ? undefined : options[selectedIndex];
+		const lastIndex = options.length - 1;
 
 		useEffect(() => {
-			if (!open) return;
+			if (open) listboxRef.current?.children[activeIndex]?.scrollIntoView({ block: "nearest" });
+		}, [activeIndex, open]);
 
-			const handlePointerDown = (event: MouseEvent) => {
-				if (!wrapperRef.current?.contains(event.target as Node)) {
-					setOpen(false);
-				}
-			};
-			const handleKeyDown = (event: KeyboardEvent) => {
-				if (event.key === "Escape") setOpen(false);
-			};
+		const openAt = (index: number) => {
+			setActiveIndex(index);
+			setOpen(true);
+		};
 
-			document.addEventListener("mousedown", handlePointerDown);
-			document.addEventListener("keydown", handleKeyDown);
-			return () => {
-				document.removeEventListener("mousedown", handlePointerDown);
-				document.removeEventListener("keydown", handleKeyDown);
-			};
-		}, [open]);
-
-		const handleSelect = (option: Option) => {
+		const select = (index: number) => {
+			const option = options[index];
+			setOpen(false);
+			if (!option) return;
 			if (!isControlled) setInternalValue(option.value);
 			onChange?.(option.value);
-			setOpen(false);
+		};
+
+		const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+			if (disabled) return;
+
+			const initialIndex = Math.max(selectedIndex, 0);
+			const targetIndexes: Partial<Record<string, number>> = open
+				? {
+						ArrowDown: Math.min(activeIndex + 1, lastIndex),
+						ArrowUp: Math.max(activeIndex - 1, 0),
+						End: lastIndex,
+						Home: 0,
+					}
+				: {
+						" ": initialIndex,
+						ArrowDown: initialIndex,
+						ArrowUp: initialIndex,
+						End: lastIndex,
+						Enter: initialIndex,
+						Home: 0,
+					};
+			const targetIndex = targetIndexes[event.key];
+
+			if (targetIndex !== undefined) openAt(targetIndex);
+			else if (open && (event.key === "Enter" || event.key === " ")) select(activeIndex);
+			else if (open && event.key === "Escape") setOpen(false);
+			else return;
+
+			event.preventDefault();
 		};
 
 		const leadingIcon = icon ?? selectedOption?.icon;
 
 		return (
 			<div
-				ref={mergeRefs(ref, wrapperRef)}
-				className={classNames(className, styles.wrapper, styles[color], styles[size], {
-					[styles.disabled]: disabled,
-				})}
+				ref={ref}
+				className={classNames(
+					className,
+					styles.wrapper,
+					styles[color],
+					styles[size],
+					open && styles.open,
+					disabled && styles.disabled,
+				)}
 				{...props}
 			>
-				<button
-					type="button"
+				<div
+					role="combobox"
+					tabIndex={disabled ? -1 : 0}
 					className={styles.trigger}
-					aria-haspopup="listbox"
+					aria-activedescendant={open ? optionId(activeIndex) : undefined}
+					aria-controls={listboxId}
+					aria-disabled={disabled}
 					aria-expanded={open}
-					aria-controls={listId}
-					disabled={disabled}
-					onClick={() => setOpen((previous) => !previous)}
+					aria-haspopup="listbox"
+					aria-label={label}
+					onBlur={() => setOpen(false)}
+					onClick={() => {
+						if (disabled) return;
+						if (open) setOpen(false);
+						else openAt(Math.max(selectedIndex, 0));
+					}}
+					onKeyDown={handleKeyDown}
 				>
-					{leadingIcon && <Icon className={styles.leadingIcon} icon={leadingIcon} />}
+					{leadingIcon && <Icon className={styles.leadingIcon} icon={leadingIcon} alt="" />}
 					<span className={styles.text}>{selectedOption?.label ?? placeholder}</span>
 					<Icon
 						className={styles.arrow}
 						icon={open ? "functional.arrowupDefaultBlack" : "functional.arrowdownDefaultBlack"}
+						alt=""
 					/>
-				</button>
+				</div>
 
 				{open && (
-					<div id={listId} className={styles.list} role="listbox">
-						{options.map((option) => (
-							<button
+					<div
+						ref={listboxRef}
+						id={listboxId}
+						role="listbox"
+						className={styles.list}
+						aria-label={label}
+						onMouseDown={(event) => event.preventDefault()}
+					>
+						{options.map((option, index) => (
+							<div
 								key={option.value}
-								type="button"
+								id={optionId(index)}
 								role="option"
-								aria-selected={option.value === selectedValue}
-								className={classNames(styles.option, {
-									[styles.optionSelected]: option.value === selectedValue,
-								})}
-								onClick={() => handleSelect(option)}
+								tabIndex={-1}
+								aria-selected={index === selectedIndex}
+								className={classNames(styles.option, index === activeIndex && styles.optionActive)}
+								onClick={() => select(index)}
+								onMouseEnter={() => setActiveIndex(index)}
 							>
-								{option.icon && <Icon className={styles.leadingIcon} icon={option.icon} />}
+								{option.icon && <Icon className={styles.leadingIcon} icon={option.icon} alt="" />}
 								<span className={styles.text}>{option.label}</span>
-							</button>
+							</div>
 						))}
 					</div>
 				)}
@@ -128,15 +174,6 @@ const Dropdown = forwardRef<HTMLDivElement, Props>(
 		);
 	},
 );
-
-const mergeRefs =
-	<T,>(...refs: (React.Ref<T> | undefined)[]) =>
-	(node: T) => {
-		for (const ref of refs) {
-			if (typeof ref === "function") ref(node);
-			else if (ref) (ref as React.MutableRefObject<T>).current = node;
-		}
-	};
 
 export default Dropdown;
 export type { Option as DropdownOption, Props as DropdownProps };

@@ -1,27 +1,35 @@
 @use "@/index.module.scss" as *;
 
 .wrapper {
+  --dropdown-border: #{$grey-3};
+
   position: relative;
   display: inline-flex;
   flex-direction: column;
   width: fit-content;
-
-  // Per-variant border color, shared by the trigger and the opened list so
-  // they always match. Overridden by the color modifier classes below.
-  --dropdown-border: #{$grey-3};
 }
 
 .trigger {
+  position: relative;
   display: flex;
   align-items: center;
   gap: $space-8;
   width: 100%;
-  margin: 0;
   background-color: $white;
   border: 1px solid var(--dropdown-border);
   cursor: pointer;
-  appearance: none;
-  text-align: left;
+  user-select: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 44px;
+    min-height: 100%;
+    transform: translateY(-50%);
+  }
 }
 
 .text {
@@ -40,42 +48,26 @@
   left: 0;
   z-index: 10;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background-color: $white;
-  border: 1px solid var(--dropdown-border);
   max-height: 240px;
   overflow-y: auto;
+  background-color: $white;
+  border: 1px solid var(--dropdown-border);
 }
 
 .option {
   display: flex;
   align-items: center;
   gap: $space-8;
-  width: 100%;
-  margin: 0;
+  min-height: 44px;
   background-color: $white;
-  border: none;
   cursor: pointer;
-  appearance: none;
-  text-align: left;
-
-  &:hover,
-  &:focus-visible {
-    background-color: $grey-4;
-    outline: none;
-  }
 }
 
-.optionSelected {
+.optionActive {
   background-color: $grey-4;
 }
 
-// Sizes
-
 .large {
-
   .trigger,
   .option {
     padding: $space-8 $space-16;
@@ -95,7 +87,6 @@
 }
 
 .small {
-
   .trigger,
   .option {
     padding: $space-4 $space-8;
@@ -114,17 +105,21 @@
   }
 }
 
-// Colors
-
 .black {
   --dropdown-border: #{$grey-1};
 }
 
 .grey {
-  --dropdown-border: #{$grey-3};
+  --dropdown-border: #{$grey-4};
+
+  .trigger {
+    background-color: $grey-4;
+  }
 }
 
-// States
+.open {
+  --dropdown-border: #{$grey-1};
+}
 
 .disabled {
   --dropdown-border: #{$grey-3};

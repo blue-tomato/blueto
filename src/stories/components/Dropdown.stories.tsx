@@ -3,10 +3,10 @@ import type { StoryMeta } from "@/types";
 import styles from "./Dropdown.stories.module.scss";
 
 const options = [
-	{ label: "Dropdown Text", value: "one" },
-	{ label: "Second option", value: "two" },
-	{ label: "Third option", value: "three" },
-	{ label: "Fourth option", value: "four" },
+	{ label: "Relevanz", value: "relevance" },
+	{ label: "Neuheiten", value: "newest" },
+	{ label: "Preis aufsteigend", value: "price-ascending" },
+	{ label: "Preis absteigend", value: "price-descending" },
 ];
 
 const Docs: StoryMeta<typeof Dropdown> = {
@@ -21,7 +21,7 @@ const Docs: StoryMeta<typeof Dropdown> = {
 	],
 	args: {
 		options,
-		placeholder: "Dropdown Text",
+		label: "Sortieren nach",
 		color: "default",
 		size: "large",
 		icon: "functional.sortDefaultBlack",
@@ -30,11 +30,16 @@ const Docs: StoryMeta<typeof Dropdown> = {
 	argTypes: {
 		color: { control: "inline-radio", options: ["default", "black", "grey"] },
 		size: { control: "inline-radio", options: ["large", "small"] },
+		label: {
+			description: "Accessible name of the dropdown, shown as long as nothing is selected and no `placeholder` is set.",
+		},
+		placeholder: { description: "Text shown while nothing is selected. Defaults to `label`." },
 		icon: { control: false },
 		options: { table: { disable: true } },
 	},
 	parameters: {
 		links: {
+			confluence: "FgSQow",
 			figma: "rUIq4O2W7nCzofq3nFoURP/BLUETO-Components?node-id=2693-130",
 		},
 	},
@@ -59,7 +64,7 @@ const WithoutIcon: StoryMeta<typeof Dropdown> = {
 };
 
 const Preselected: StoryMeta<typeof Dropdown> = {
-	args: { defaultValue: "two" },
+	args: { defaultValue: "newest" },
 };
 
 const Disabled: StoryMeta<typeof Dropdown> = {

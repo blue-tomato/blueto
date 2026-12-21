@@ -36,7 +36,7 @@ const Accordion = forwardRef<HTMLElement, Props>(
 		const [openItems, setOpenItems] = useState<number[]>(() => (allowMultiple ? defaultOpen : defaultOpen.slice(0, 1)));
 
 		const Headline = `h${headlineLevel}` as "h2" | "h3" | "h4";
-		const ItemHeading = `h${headlineLevel + 1}` as "h3" | "h4" | "h5";
+		const ItemHeading = `h${headline ? headlineLevel + 1 : headlineLevel}` as "h2" | "h3" | "h4" | "h5";
 
 		const toggle = (index: number) =>
 			setOpenItems((current) => {
@@ -56,7 +56,6 @@ const Accordion = forwardRef<HTMLElement, Props>(
 					<ul className={styles.list}>
 						{items.map((item, index) => {
 							const isOpen = openItems.includes(index);
-							const triggerId = `${baseId}-trigger-${index}`;
 							const panelId = `${baseId}-panel-${index}`;
 
 							return (
@@ -64,7 +63,6 @@ const Accordion = forwardRef<HTMLElement, Props>(
 									<ItemHeading className={styles.heading}>
 										<button
 											type="button"
-											id={triggerId}
 											className={styles.trigger}
 											aria-expanded={isOpen}
 											aria-controls={panelId}
@@ -75,11 +73,11 @@ const Accordion = forwardRef<HTMLElement, Props>(
 										</button>
 									</ItemHeading>
 
-									<section id={panelId} aria-labelledby={triggerId} className={styles.panel}>
+									<div id={panelId} className={styles.panel}>
 										<div className={styles.panelInner}>
 											<div className={styles.content}>{item.content}</div>
 										</div>
-									</section>
+									</div>
 								</li>
 							);
 						})}
