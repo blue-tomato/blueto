@@ -4,7 +4,10 @@ import { config as viteConfig } from "../vite.config.ts";
 
 const config: StorybookConfig = {
 	addons: ["@storybook/addon-links", "@storybook/addon-docs"],
-	framework: "@storybook/react-vite",
+	framework: {
+		name: "@storybook/react-vite",
+		options: { builder: { viteConfigPath: null } },
+	},
 	stories: ["../src/**/*.stories.@(ts|tsx)"],
 	viteFinal: (storybookViteConfig) => mergeConfig(storybookViteConfig, viteConfig),
 };
