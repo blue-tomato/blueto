@@ -19,7 +19,6 @@ const RadioButton = ({ children, className, error, id, ...props }: Props) => {
 				<span className={styles.box}>
 					<input
 						aria-describedby={hasErrorText ? errorTextId : undefined}
-						aria-invalid={Boolean(error) || undefined}
 						className={classNames(className, styles.input, error && styles.inputError)}
 						id={inputId}
 						type="radio"
