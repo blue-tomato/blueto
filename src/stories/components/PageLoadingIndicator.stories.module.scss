@@ -45,15 +45,3 @@
   background-color: $grey-4;
   border-radius: 4px;
 }
-
-.skeleton {
-  height: $space-24;
-  margin-bottom: $space-8;
-  background-color: $grey-4;
-  border-radius: 4px;
-  max-width: 400px;
-
-  &:last-child {
-    max-width: 250px;
-  }
-}
