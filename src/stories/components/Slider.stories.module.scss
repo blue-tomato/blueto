@@ -5,22 +5,22 @@
   width: 100%;
 }
 
-.full-bleed-page {
+.fullBleedPage {
   width: 100%;
 }
 
-.full-bleed-content {
+.fullBleedContent {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 $space-16;
 }
 
-.full-bleed-heading {
+.fullBleedHeading {
   @include font-24-b;
   margin: 0 0 $space-16;
 }
 
-.full-bleed-slider {
+.fullBleedSlider {
   --slider-bleed-offset: calc((100vw - 1200px) / 2 + #{$space-16});
 
   @media (max-width: 1232px) {
@@ -33,16 +33,16 @@
     scroll-padding-left: var(--slider-bleed-offset);
   }
 
-  > div > button[aria-label="Previous items"] {
+  > div > button:first-of-type {
     left: var(--slider-bleed-offset);
   }
 
-  > div > button[aria-label="Next items"] {
+  > div > button:last-of-type {
     right: var(--slider-bleed-offset);
   }
 }
 
-.placeholder-card {
+.placeholderCard {
   aspect-ratio: 3 / 4;
   display: flex;
   align-items: flex-end;
@@ -51,7 +51,7 @@
   @include font-16-b($white);
 }
 
-.topic-card {
+.topicCard {
   display: flex;
   flex-direction: column;
   gap: $space-8;
@@ -64,25 +64,25 @@
   }
 }
 
-.topic-slider {
-  @media (max-width: 767px) {
+.topicSlider {
+  @include mediaQuery(xs) {
     > div > ul {
       grid-auto-columns: 55%;
     }
   }
 }
 
-.topic-image {
+.topicImage {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   display: block;
 }
 
-.topic-label {
+.topicLabel {
   @include font-14-b;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     @include font-16-b;
   }
 }
