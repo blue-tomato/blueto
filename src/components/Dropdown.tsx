@@ -120,6 +120,14 @@ const Dropdown = ({
 			return;
 		}
 
+		if (isOpen && (event.key === "Tab" || (event.altKey && event.key === "ArrowUp"))) {
+			select(activeIndex);
+
+			if (event.key !== "Tab") event.preventDefault();
+
+			return;
+		}
+
 		const initialIndex = Math.max(selectedIndex, 0);
 		const targetIndexes: Partial<Record<string, number>> = isOpen
 			? {
@@ -158,9 +166,9 @@ const Dropdown = ({
 				isOpen && styles.open,
 				disabled && styles.disabled,
 			)}
-			{...props}
 		>
 			<div
+				{...props}
 				aria-activedescendant={isOpen ? optionId(activeIndex) : undefined}
 				aria-controls={isOpen ? listboxId : undefined}
 				aria-disabled={disabled}
