@@ -26,7 +26,7 @@ const Page = ({ loading }: { loading?: boolean }) => (
 );
 
 const Docs: StoryMeta<typeof PageLoadingIndicator> = {
-	title: "BLUETO/components/PageLoadingIndicator",
+	title: "components/PageLoadingIndicator",
 	component: PageLoadingIndicator,
 	args: {
 		loading: true,

@@ -2,7 +2,7 @@ import { Checkbox } from "@/components";
 import type { StoryMeta } from "@/types";
 
 const Docs: StoryMeta<typeof Checkbox> = {
-	title: "BLUETO/components/Checkbox",
+	title: "components/Checkbox",
 	component: Checkbox,
 	args: {
 		children: "Checkbox",

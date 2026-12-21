@@ -3,7 +3,7 @@ import type { StoryMeta } from "@/types";
 import styles from "./CategoryButton.stories.module.scss";
 
 const Docs: StoryMeta<typeof CategoryButton> = {
-	title: "BLUETO/components/Buttongroup/CategoryButton",
+	title: "components/Buttongroup/CategoryButton",
 	render: (props) => (
 		<div className={styles.wrapper}>
 			<CategoryButton {...props} />

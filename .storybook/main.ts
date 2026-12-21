@@ -8,6 +8,7 @@ const config: StorybookConfig = {
 		name: "@storybook/react-vite",
 		options: { builder: { viteConfigPath: null } },
 	},
+	staticDirs: [{ from: "./favicon.svg", to: "/favicon.svg" }],
 	stories: ["../src/**/*.stories.@(ts|tsx)"],
 	viteFinal: (storybookViteConfig) => mergeConfig(storybookViteConfig, viteConfig),
 };

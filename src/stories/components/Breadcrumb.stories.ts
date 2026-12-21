@@ -2,7 +2,7 @@ import { Breadcrumb } from "@/components";
 import type { StoryMeta } from "@/types";
 
 const Docs: StoryMeta<typeof Breadcrumb> = {
-	title: "BLUETO/components/Breadcrumb",
+	title: "components/Breadcrumb",
 	component: Breadcrumb,
 	args: {
 		breadcrumbs: [

@@ -2,7 +2,7 @@ import { PasswordField } from "@/components";
 import type { StoryMeta } from "@/types";
 
 const Docs: StoryMeta<typeof PasswordField> = {
-	title: "BLUETO/components/TextInput/PasswordField",
+	title: "components/TextInput/PasswordField",
 	component: PasswordField,
 	args: {
 		label: "Password*",

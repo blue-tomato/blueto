@@ -3,7 +3,7 @@ import type { StoryMeta } from "@/types";
 import styles from "./NotificationBanner.stories.module.scss";
 
 const Docs: StoryMeta<typeof NotificationBanner> = {
-	title: "BLUETO/components/NotificationBanner",
+	title: "components/NotificationBanner",
 	component: NotificationBanner,
 	args: {
 		type: "information",

@@ -157,7 +157,7 @@ const topics = [
 ];
 
 const Docs: StoryMeta<typeof Slider> = {
-	title: "BLUETO/components/Slider",
+	title: "components/Slider",
 	component: Slider,
 	args: {
 		columns: 5,

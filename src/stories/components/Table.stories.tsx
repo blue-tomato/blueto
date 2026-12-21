@@ -3,7 +3,7 @@ import type { StoryMeta } from "@/types";
 import styles from "./Table.stories.module.scss";
 
 const Docs: StoryMeta<typeof Table> = {
-	title: "BLUETO/components/Table",
+	title: "components/Table",
 	component: Table,
 	args: {
 		caption: "Men's Burton Snowboard Jacket Size Chart",

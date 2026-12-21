@@ -8,7 +8,7 @@ import SpacingStory from "./SpacingStory";
 import TypographyStory from "./TypographyStory";
 
 const Docs: StoryMeta<typeof BrandlogosStory> = {
-	title: "BLUETO/foundations",
+	title: "foundations",
 	tags: ["!autodocs"],
 };
 

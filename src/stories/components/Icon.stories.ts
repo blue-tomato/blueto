@@ -2,7 +2,7 @@ import { Icon } from "@/components";
 import type { StoryMeta } from "@/types";
 
 const Docs: StoryMeta<typeof Icon> = {
-	title: "BLUETO/components/Icon",
+	title: "components/Icon",
 	component: Icon,
 	args: {
 		icon: "flag.at",

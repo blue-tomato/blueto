@@ -3,7 +3,7 @@ import { RangeSlider } from "@/components";
 import type { StoryMeta } from "@/types";
 
 const Docs: StoryMeta<typeof RangeSlider> = {
-	title: "BLUETO/components/RangeSlider",
+	title: "components/RangeSlider",
 	render: (props) => {
 		const [maxValue, setMaxValue] = useState(props.max);
 		const [minValue, setMinValue] = useState(props.min);

@@ -3,7 +3,7 @@ import type { StoryMeta } from "@/types";
 import styles from "./RadioButton.stories.module.scss";
 
 const Docs: StoryMeta<typeof RadioButton> = {
-	title: "BLUETO/components/RadioButton",
+	title: "components/RadioButton",
 	render: (props) => (
 		<form className={styles.wrapper}>
 			<RadioButton name="radio-button" value="1" {...props} />

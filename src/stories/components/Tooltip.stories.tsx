@@ -4,7 +4,7 @@ import type { StoryMeta } from "@/types";
 import styles from "./Tooltip.stories.module.scss";
 
 const Docs: StoryMeta<typeof Tooltip> = {
-	title: "BLUETO/components/Tooltip",
+	title: "components/Tooltip",
 	render: (props) => {
 		const id = useId();
 

@@ -6,7 +6,7 @@ import styles from "./Skeleton.stories.module.scss";
 const lengthDescription = "Accepts any CSS value: number (`200`), percentage (`50%`), or CSS unit (`10em`, `20rem`).";
 
 const Docs: StoryMeta<typeof Skeleton> = {
-	title: "BLUETO/components/Skeleton",
+	title: "components/Skeleton",
 	component: Skeleton,
 	args: {
 		animation: "pulse",

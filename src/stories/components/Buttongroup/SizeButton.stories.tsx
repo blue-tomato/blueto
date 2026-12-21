@@ -3,7 +3,7 @@ import type { StoryMeta } from "@/types";
 import styles from "./SizeButton.stories.module.scss";
 
 const Docs: StoryMeta<typeof SizeButton> = {
-	title: "BLUETO/components/Buttongroup/SizeButton",
+	title: "components/Buttongroup/SizeButton",
 	render: (props) => (
 		<div className={styles.wrapper}>
 			<SizeButton {...props} />

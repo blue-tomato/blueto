@@ -2,7 +2,7 @@ import { Pagination } from "@/components";
 import type { StoryMeta } from "@/types";
 
 const Docs: StoryMeta<typeof Pagination> = {
-	title: "BLUETO/components/Pagination",
+	title: "components/Pagination",
 	component: Pagination,
 	args: {
 		disableNextButton: false,

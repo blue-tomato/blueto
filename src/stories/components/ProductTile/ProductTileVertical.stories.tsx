@@ -33,7 +33,7 @@ const colorOptions = [
 const sizeLabels = ["145", "148", "149", "152", "153W", "154", "155W", "156", "158W", "159"];
 
 const Docs: StoryMeta<typeof ProductTileVertical> = {
-	title: "BLUETO/components/ProductTile/Vertical",
+	title: "components/ProductTile/Vertical",
 	component: ProductTileVertical,
 	render: (props) => (
 		<div className={styles.wrapper}>

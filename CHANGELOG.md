@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 Adding a version section here is what publishes a release, so this file is the one place a version is decided: see [Releasing](CONTRIBUTING.md#releasing). Versions that shipped before this file existed are on the [releases page](https://github.com/blue-tomato/blueto/releases).
 
+## [1.12.0] - 2026-12-21
+
+### Highlights
+
+- **A branded Storybook** - blueto.blue-tomato.com wears BLUETO's logo and colours, follows the system's light or dark setting and shows the components in Open Sans, as the shop does.
+
+### Changed
+
+- The Storybook shows BLUETO's logo, colours and tab icon, and follows the system's light or dark setting.
+- Story addresses lose their `blueto-` prefix, as the stories no longer sit under a `BLUETO` group: update links such as `?path=/docs/blueto-components-button--docs` to `?path=/docs/components-button--docs`.
+
+### Fixed
+
+- Stories render in Open Sans, as in the shop, instead of whatever font the machine substitutes.
+
 ## [1.11.0] - 2026-12-21
 
 ### Highlights

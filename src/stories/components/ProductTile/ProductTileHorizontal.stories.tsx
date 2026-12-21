@@ -4,7 +4,7 @@ import type { StoryMeta } from "@/types";
 import styles from "./ProductTileHorizontal.stories.module.scss";
 
 const Docs: StoryMeta<typeof ProductTileHorizontal> = {
-	title: "BLUETO/components/ProductTile/Horizontal",
+	title: "components/ProductTile/Horizontal",
 	component: ProductTileHorizontal,
 	render: (props) => {
 		const [quantity, setQuantity] = useState(props.quantity);

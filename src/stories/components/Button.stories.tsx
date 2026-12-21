@@ -3,7 +3,7 @@ import type { StoryMeta } from "@/types";
 import styles from "./Button.stories.module.scss";
 
 const Docs: StoryMeta<typeof Button> = {
-	title: "BLUETO/components/Button",
+	title: "components/Button",
 	component: Button,
 	args: {
 		children: "Button",

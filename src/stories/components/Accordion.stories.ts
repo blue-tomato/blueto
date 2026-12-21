@@ -22,7 +22,7 @@ const items = [
 ];
 
 const Docs: StoryMeta<typeof Accordion> = {
-	title: "BLUETO/components/Accordion",
+	title: "components/Accordion",
 	component: Accordion,
 	args: {
 		allowMultiple: true,

@@ -2,7 +2,7 @@ import { TextArea } from "@/components";
 import type { StoryMeta } from "@/types";
 
 const Docs: StoryMeta<typeof TextArea> = {
-	title: "BLUETO/components/TextInput/TextArea",
+	title: "components/TextInput/TextArea",
 	component: TextArea,
 	args: {
 		error: undefined,

@@ -10,7 +10,7 @@ const options = [
 ];
 
 const Docs: StoryMeta<typeof Dropdown> = {
-	title: "BLUETO/components/Dropdown",
+	title: "components/Dropdown",
 	component: Dropdown,
 	decorators: [
 		(Story) => (
