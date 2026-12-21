@@ -5,16 +5,10 @@
   flex-direction: column;
   gap: $space-4;
   max-width: 343px;
-  cursor: text;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     max-width: 570px;
   }
-}
-
-.labelWrapper {
-  display: flex;
-  gap: $space-4;
 }
 
 .label {
@@ -22,14 +16,14 @@
 }
 
 .optionalText {
-  @include font-14-b($color: $grey-2);
+  @include font-14-b($grey-2);
 }
 
 .inputWrapper {
   display: flex;
   align-items: center;
-  background-color: $white;
   border: 1px solid $grey-3;
+  background-color: $white;
 
   &:focus-within {
     border-color: $grey-1;
@@ -37,34 +31,35 @@
 }
 
 .inputWrapperError {
-  border: 1px solid $red-1;
+  border-color: $red-1;
 }
 
 .input {
-  appearance: none;
-  margin: 0 $space-16;
-  padding: 0;
-  height: 42px;
   width: 100%;
-  border: none;
+  height: 40px;
+  padding: 0 calc($space-16 - 1px);
+  border: 0;
   outline: none;
+  appearance: none;
 
   @include font-16;
 
   &::placeholder {
-    @include font-16($color: $grey-2);
+    @include font-16($grey-2);
   }
 }
 
 .icon {
-  height: $space-16;
   width: $space-16;
+  height: $space-16;
 }
 
-.inputIcon {
-  @extend .icon;
-
-  margin-right: $space-16;
+.tooltipButton {
+  display: flex;
+  margin-right: calc($space-16 - 1px);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
   cursor: pointer;
 }
 
@@ -77,7 +72,9 @@
 }
 
 .errorText {
-  @extend .helperText;
+  display: flex;
+  align-items: center;
+  gap: $space-4;
 
-  @include font-12($color: $red-1);
+  @include font-12($red-1);
 }

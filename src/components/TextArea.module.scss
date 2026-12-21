@@ -1,18 +1,17 @@
 @use "@/index.module.scss" as *;
 
 .textarea {
-  appearance: none;
-  margin: 0 $space-16;
-  padding: $space-8 0;
-  height: 170px;
   width: 100%;
-  border: none;
+  height: 170px;
+  padding: $space-8 calc($space-16 - 1px);
+  border: 0;
   outline: none;
+  appearance: none;
   resize: none;
 
   @include font-16;
 
   &::placeholder {
-    @include font-16($color: $grey-2);
+    @include font-16($grey-2);
   }
 }
