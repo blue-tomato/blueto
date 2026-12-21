@@ -22,13 +22,11 @@ const Docs: StoryMeta<typeof Dropdown> = {
 	args: {
 		options,
 		label: "Sortieren nach",
-		color: "default",
 		size: "large",
 		icon: "functional.sortDefaultBlack",
 		disabled: false,
 	},
 	argTypes: {
-		color: { control: "inline-radio", options: ["default", "black", "grey"] },
 		size: { control: "inline-radio", options: ["large", "small"] },
 		label: {
 			description: "Accessible name of the dropdown, shown as long as nothing is selected and no `placeholder` is set.",
@@ -47,14 +45,6 @@ const Docs: StoryMeta<typeof Dropdown> = {
 
 const Default: StoryMeta<typeof Dropdown> = {};
 
-const Black: StoryMeta<typeof Dropdown> = {
-	args: { color: "black" },
-};
-
-const Grey: StoryMeta<typeof Dropdown> = {
-	args: { color: "grey" },
-};
-
 const Small: StoryMeta<typeof Dropdown> = {
 	args: { size: "small" },
 };
@@ -72,4 +62,4 @@ const Disabled: StoryMeta<typeof Dropdown> = {
 };
 
 export default Docs;
-export { Default, Black, Grey, Small, WithoutIcon, Preselected, Disabled };
+export { Default, Small, WithoutIcon, Preselected, Disabled };

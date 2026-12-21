@@ -12,7 +12,6 @@ type Option = {
 };
 
 type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> & {
-	color?: "default" | "black" | "grey";
 	defaultValue?: string;
 	disabled?: boolean;
 	icon?: IconProp;
@@ -28,7 +27,6 @@ const Dropdown = forwardRef<HTMLDivElement, Props>(
 	(
 		{
 			className,
-			color = "default",
 			defaultValue,
 			disabled = false,
 			icon,
@@ -110,7 +108,6 @@ const Dropdown = forwardRef<HTMLDivElement, Props>(
 				className={classNames(
 					className,
 					styles.wrapper,
-					styles[color],
 					styles[size],
 					open && styles.open,
 					disabled && styles.disabled,
