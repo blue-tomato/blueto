@@ -22,7 +22,18 @@ type Props = React.ComponentProps<"input"> & {
 	tooltip?: string;
 };
 
-const TextField = ({ className, error, helperText, id, label, optionalText, slots, tooltip, ...props }: Props) => {
+const TextField = ({
+	"aria-describedby": describedBy,
+	className,
+	error,
+	helperText,
+	id,
+	label,
+	optionalText,
+	slots,
+	tooltip,
+	...props
+}: Props) => {
 	const generatedId = useId();
 	const inputId = id ?? generatedId;
 	const helperTextId = `${inputId}-helper-text`;
@@ -31,7 +42,7 @@ const TextField = ({ className, error, helperText, id, label, optionalText, slot
 	const hasErrorText = typeof error === "string" && error !== "";
 	const inputAttributes: InputAttributes = {
 		"aria-describedby":
-			[helperText && helperTextId, hasErrorText && errorTextId].filter(Boolean).join(" ") || undefined,
+			[describedBy, helperText && helperTextId, hasErrorText && errorTextId].filter(Boolean).join(" ") || undefined,
 		"aria-invalid": Boolean(error) || undefined,
 		id: inputId,
 	};

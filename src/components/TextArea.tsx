@@ -5,8 +5,19 @@ import TextField from "./TextField";
 type Props = React.ComponentProps<"textarea"> &
 	Pick<React.ComponentProps<typeof TextField>, "error" | "helperText" | "label" | "optionalText" | "tooltip">;
 
-const TextArea = ({ className, error, helperText, id, label, optionalText, tooltip, ...props }: Props) => (
+const TextArea = ({
+	"aria-describedby": describedBy,
+	className,
+	error,
+	helperText,
+	id,
+	label,
+	optionalText,
+	tooltip,
+	...props
+}: Props) => (
 	<TextField
+		aria-describedby={describedBy}
 		error={error}
 		helperText={helperText}
 		id={id}
