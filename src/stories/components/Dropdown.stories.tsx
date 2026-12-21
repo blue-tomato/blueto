@@ -20,20 +20,20 @@ const Docs: StoryMeta<typeof Dropdown> = {
 		),
 	],
 	args: {
-		options,
-		label: "Sortieren nach",
-		size: "large",
-		icon: "functional.sortDefaultBlack",
 		disabled: false,
+		icon: "functional.sortDefaultBlack",
+		label: "Sortieren nach",
+		options,
+		size: "large",
 	},
 	argTypes: {
-		size: { control: "inline-radio", options: ["large", "small"] },
+		icon: { control: false },
 		label: {
 			description: "Accessible name of the dropdown, shown as long as nothing is selected and no `placeholder` is set.",
 		},
-		placeholder: { description: "Text shown while nothing is selected. Defaults to `label`." },
-		icon: { control: false },
 		options: { table: { disable: true } },
+		placeholder: { description: "Text shown while nothing is selected. Defaults to `label`." },
+		size: { control: "inline-radio", options: ["large", "small"] },
 	},
 	parameters: {
 		links: {
@@ -45,6 +45,14 @@ const Docs: StoryMeta<typeof Dropdown> = {
 
 const Default: StoryMeta<typeof Dropdown> = {};
 
+const Disabled: StoryMeta<typeof Dropdown> = {
+	args: { disabled: true },
+};
+
+const Preselected: StoryMeta<typeof Dropdown> = {
+	args: { defaultValue: "newest" },
+};
+
 const Small: StoryMeta<typeof Dropdown> = {
 	args: { size: "small" },
 };
@@ -53,13 +61,5 @@ const WithoutIcon: StoryMeta<typeof Dropdown> = {
 	args: { icon: undefined },
 };
 
-const Preselected: StoryMeta<typeof Dropdown> = {
-	args: { defaultValue: "newest" },
-};
-
-const Disabled: StoryMeta<typeof Dropdown> = {
-	args: { disabled: true },
-};
-
 export default Docs;
-export { Default, Small, WithoutIcon, Preselected, Disabled };
+export { Default, Disabled, Preselected, Small, WithoutIcon };
