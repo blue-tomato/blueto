@@ -1,7 +1,7 @@
 import classNames from "classnames";
 import { forwardRef } from "react";
-import Input from "./Input";
 import styles from "./index.module.scss";
+import Input from "./Input";
 import Slider from "./Slider";
 
 type Props = React.HTMLAttributes<HTMLDivElement> & {

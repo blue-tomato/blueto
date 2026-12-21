@@ -18,9 +18,9 @@
 		"build": "vite build",
 		"build:analyze": "analyze",
 		"build:storybook": "storybook build",
-		"dev": "storybook dev -p 6006",
-		"lint": "biome check --write",
-		"typecheck": "tsc --noEmit"
+		"check": "dprint check && oxlint --deny-warnings && tsc --noEmit",
+		"dev": "storybook dev --port 6006",
+		"lint": "dprint fmt && oxlint --fix"
 	},
 	"dependencies": {
 		"classnames": "^2.5.1",
@@ -29,7 +29,7 @@
 		"type-fest": "^6.0.3"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.2.2",
+		"@dprint/oxc": "0.56.0",
 		"@laynezh/vite-plugin-lib-assets": "^2.1.3",
 		"@microsoft/api-extractor": "^7.61.2",
 		"@storybook/addon-docs": "^11.0.7",
@@ -37,7 +37,10 @@
 		"@storybook/react-vite": "^11.0.7",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
+		"dprint": "0.67.1",
+		"dprint-plugin-malva": "0.16.2",
 		"modern-normalize": "^3.0.1",
+		"oxlint": "1.98.0",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"sass": "^2.2.0",

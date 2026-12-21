@@ -1,0 +1,21 @@
+{
+	"$schema": "https://dprint.dev/schemas/v0.json",
+	"excludes": [".devbox", "**/*.svg", "lib", "node_modules", "package-lock.json", "storybook-static"],
+	"lineWidth": 120,
+	"malva": {
+		"indentWidth": 2,
+		"useTabs": false
+	},
+	"oxc": {
+		"css.enabled": false,
+		"html.enabled": false,
+		"indentStyle": "tab",
+		"scss.enabled": false,
+		"sortImports": {
+			"groups": ["builtin", "external", ["internal", "subpath"], ["parent", "sibling", "index", "style"], "unknown"],
+			"newlinesBetween": false
+		},
+		"sortPackageJson": false
+	},
+	"plugins": ["npm:@dprint/oxc", "npm:dprint-plugin-malva"]
+}

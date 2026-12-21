@@ -23,9 +23,9 @@
     @include font-12($white);
   }
 
-  [class*='react-tooltip__place-top'],
-  [class*='react-tooltip__place-right'],
-  [class*='react-tooltip__place-bottom'] {
+  [class*="react-tooltip__place-top"],
+  [class*="react-tooltip__place-right"],
+  [class*="react-tooltip__place-bottom"] {
     margin-right: $space-16;
   }
 }

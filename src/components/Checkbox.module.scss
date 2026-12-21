@@ -45,7 +45,7 @@
   display: none;
   width: $space-16;
 
-  input:checked~& {
+  input:checked ~ & {
     display: unset;
   }
 }

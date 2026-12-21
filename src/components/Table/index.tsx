@@ -51,7 +51,7 @@ const Table = forwardRef<HTMLDivElement, Props>(
 
 						<tbody>
 							{rows?.map((row, rowIndex) => (
-								// biome-ignore lint/suspicious/noArrayIndexKey: needed because rows can be identical
+								// oxlint-disable-next-line react/no-array-index-key -- rows can be identical
 								<tr key={rowIndex + row.join("")}>
 									{row.map((cell, cellIndex) => {
 										const isFirstCellDisabled = firstColumnSticky && cellIndex === 0;
