@@ -1,44 +1,46 @@
-import { clamp, isNil } from "es-toolkit";
-import { useCallback, useEffect, useState } from "react";
+import { clamp } from "es-toolkit";
+import { useState } from "react";
 import styles from "./Input.module.scss";
 
-type Props = React.LabelHTMLAttributes<HTMLLabelElement> & {
-	max?: number;
-	min?: number;
+type Props = {
+	label: string;
+	max: number;
+	min: number;
 	onValueChange?: (value: number) => void;
 	placeholder?: string;
 	symbol?: string;
-	value?: number;
+	value: number;
 };
 
-const Input = ({ max = 100, min = 0, onValueChange, placeholder, symbol, value, ...props }: Props) => {
-	const [tempValue, setTempValue] = useState<number | "">(value ?? "");
-	const clampValue = useCallback((newTempValue: number | "") => clamp(newTempValue || 0, min, max), [max, min]);
+const Input = ({ label, max, min, onValueChange, placeholder, symbol, value }: Props) => {
+	const [draft, setDraft] = useState<string>();
 
-	useEffect(() => {
-		setTempValue(clampValue(value ?? ""));
-	}, [clampValue, value]);
+	const commit = () => {
+		if (draft === undefined) return;
+
+		const committedValue = clamp(Number(draft) || 0, min, max);
+
+		setDraft(undefined);
+
+		if (committedValue !== value) onValueChange?.(committedValue);
+	};
 
 	return (
-		<label className={styles.wrapper} {...props}>
+		<label className={styles.wrapper}>
 			<input
+				aria-label={label}
 				className={styles.input}
-				onBlur={() => {
-					const newValue = clampValue(tempValue);
-
-					setTempValue(newValue);
-					onValueChange?.(newValue);
+				inputMode="numeric"
+				onBlur={commit}
+				onChange={(event) => setDraft(event.target.value.replace(/\D+/g, ""))}
+				onKeyDown={(event) => {
+					if (event.key === "Enter") commit();
 				}}
-				onChange={(event) => {
-					const newTempValue = event.target.value.replace(/\D+/g, "");
-
-					setTempValue(newTempValue ? Number(newTempValue) : "");
-				}}
-				value={tempValue}
 				placeholder={placeholder}
+				value={draft ?? value}
 			/>
 
-			{!!symbol && !isNil(tempValue) ? <span className={styles.symbol}>{symbol ?? ""}</span> : null}
+			{symbol && <span className={styles.symbol}>{symbol}</span>}
 		</label>
 	);
 };
