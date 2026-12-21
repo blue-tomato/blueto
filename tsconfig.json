@@ -1,22 +1,23 @@
 {
 	"compilerOptions": {
-		"target": "esnext",
-		"module": "esnext",
-		"lib": ["ESNext", "DOM"],
-		"moduleResolution": "bundler",
-		"strict": true,
-		"resolveJsonModule": true,
-		"isolatedModules": true,
+		"allowImportingTsExtensions": true,
 		"esModuleInterop": true,
+		"isolatedModules": true,
+		"jsx": "react-jsx",
+		"lib": ["ESNext", "DOM"],
+		"module": "esnext",
+		"moduleResolution": "bundler",
 		"noEmit": true,
+		"noImplicitReturns": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
-		"noImplicitReturns": true,
-		"skipLibCheck": true,
-		"jsx": "react-jsx",
 		"paths": {
 			"@/*": ["./src/*"]
-		}
+		},
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"strict": true,
+		"target": "esnext"
 	},
-	"include": ["src/**/*"]
+	"include": ["scripts/**/*", "src/**/*"]
 }

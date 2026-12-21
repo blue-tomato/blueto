@@ -42,16 +42,4 @@ and in TypeScript as `styles` (`styles.blue1`, `styles.space16`).
 
 ## Development
 
-1. Clone the repository via `git clone git@github.com:blue-tomato/blueto.git`
-2. Run `direnv allow` inside of it, so [devbox](https://www.jetify.com/devbox) provides Node, or install Node 26 yourself
-3. Run `npm ci`
-4. Run `npm run dev`
-
-| Command                   | What it does                                              |
-| ------------------------- | --------------------------------------------------------- |
-| `npm run dev`             | Storybook on port 6006                                    |
-| `npm run lint`            | Formats everything with dprint and applies oxlint's fixes |
-| `npm run check`           | Checks formatting, lints and type-checks without writing  |
-| `npm run build`           | Builds the library into `lib/`                            |
-| `npm run build:storybook` | Builds the static Storybook into `storybook-static/`      |
-| `npm run build:analyze`   | Shows what the library build is made of                   |
+How to work on BLUETO and how it is released is in [CONTRIBUTING.md](CONTRIBUTING.md).

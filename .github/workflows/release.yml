@@ -1,0 +1,181 @@
+name: Release
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    # workflow_run carries this repository's write token whatever run finished,
+    # so a release only ever follows a push to this repository's own main.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.decide.outputs.release }}
+      sha: ${{ steps.decide.outputs.sha }}
+      version: ${{ steps.decide.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Set up Node
+        uses: ./.github/actions/node
+
+      - name: Decide what to release
+        id: decide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          nothing() {
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          }
+
+          version=$(node scripts/changelog.ts)
+          if [ -z "$version" ]; then
+            nothing "CHANGELOG.md names no version to release."
+          fi
+
+          state=$(gh release view "$version" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' 2>/dev/null || echo missing)
+          if [ "$state" = "false" ]; then
+            nothing "$version is already released; CHANGELOG.md asks for nothing new."
+          fi
+
+          if git rev-parse --verify --quiet "refs/tags/$version" >/dev/null; then
+            sha=$(git rev-parse "$version^{commit}")
+            echo "Tag $version exists; resuming the release from $sha."
+          else
+            sha="$HEAD_SHA"
+          fi
+
+          {
+            echo "release=true"
+            echo "sha=$sha"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+
+          {
+            echo "## Releasing $version"
+            echo
+            node scripts/changelog.ts --notes
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  release:
+    needs: resolve
+    if: needs.resolve.outputs.release == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ needs.resolve.outputs.sha }}
+
+      - name: Set up Node
+        uses: ./.github/actions/node
+        with:
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Stamp the version from CHANGELOG.md
+        env:
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: npm pkg set version="$VERSION"
+
+      - name: Build the library
+        run: npm run build
+
+      - name: Tag the checked commit
+        env:
+          SHA: ${{ needs.resolve.outputs.sha }}
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: |
+          if git rev-parse --verify --quiet "refs/tags/$VERSION" >/dev/null; then
+            echo "Reusing existing tag $VERSION."
+            exit 0
+          fi
+          git config user.name "Roman"
+          git config user.email "roman@lerchster.dev"
+          git tag --annotate "$VERSION" "$SHA" --message "Release $VERSION"
+          git push origin "$VERSION"
+
+      - name: Publish to npm
+        env:
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: |
+          if npm view "@blue-tomato/blueto@$VERSION" version >/dev/null 2>&1; then
+            echo "npm already has $VERSION."
+            exit 0
+          fi
+          npm publish --access public
+
+      - name: Write the release notes
+        env:
+          VERSION: ${{ needs.resolve.outputs.version }}
+        run: |
+          notes="$RUNNER_TEMP/release-notes.md"
+          node scripts/changelog.ts --notes > "$notes"
+          previous=$(git describe --tags --abbrev=0 "$VERSION^" 2>/dev/null || true)
+          if [ -n "$previous" ]; then
+            printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$VERSION" >> "$notes"
+          fi
+          cat "$notes"
+
+      - name: Create the GitHub release
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        with:
+          tag_name: ${{ needs.resolve.outputs.version }}
+          name: ${{ needs.resolve.outputs.version }}
+          body_path: ${{ runner.temp }}/release-notes.md
+
+  # The Storybook documents what npm has, so it deploys after the release, on
+  # its own: when it fails, re-run this job alone, since re-running the whole
+  # workflow finds the release published and does nothing.
+  storybook:
+    needs: [resolve, release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+
+      - name: Set up Node
+        uses: ./.github/actions/node
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Storybook
+        run: npm run build:storybook
+
+      - name: Deploy Storybook
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          folder: storybook-static

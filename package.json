@@ -1,7 +1,6 @@
 {
 	"name": "@blue-tomato/blueto",
 	"type": "module",
-	"version": "1.11.0",
 	"license": "EUPL-1.2",
 	"description": "🪐 BLUETO - the design system of Blue Tomato",
 	"homepage": "https://blueto.blue-tomato.com",
@@ -18,9 +17,11 @@
 		"build": "vite build",
 		"build:analyze": "analyze",
 		"build:storybook": "storybook build",
-		"check": "dprint check && oxlint --deny-warnings && tsc --noEmit",
+		"check": "dprint check && oxlint --deny-warnings && tsc --noEmit && npm test",
 		"dev": "storybook dev --port 6006",
-		"lint": "dprint fmt && oxlint --fix"
+		"lint": "dprint fmt && oxlint --fix",
+		"notes": "node scripts/changelog.ts && node scripts/changelog.ts --notes",
+		"test": "node --test scripts/"
 	},
 	"dependencies": {
 		"@floating-ui/dom": "^1.8.1",
@@ -36,6 +37,7 @@
 		"@storybook/addon-docs": "^11.0.7",
 		"@storybook/addon-links": "^11.0.7",
 		"@storybook/react-vite": "^11.0.7",
+		"@types/node": "^26.6.12",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
 		"dprint": "0.66.3",

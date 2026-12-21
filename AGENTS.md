@@ -4,17 +4,29 @@ Blue Tomato's React component library, published to npm as `@blue-tomato/blueto`
 
 ## Checks
 
-There are no tests. Before calling work done:
+Before calling work done:
 
 - `npm run lint` formats with dprint and applies oxlint's fixes.
-- `npm run check` passes: formatting, oxlint and `tsc`.
+- `npm run check` passes: formatting, oxlint, `tsc` and the tests of the changelog parser, which also parse `CHANGELOG.md`.
 - `npm run build` and `npm run build:storybook` succeed.
 
 ## Workflow
 
-- `develop` is the working branch. Pull requests into it are merged first; what a review finds is fixed afterwards in commits on `develop`, not sent back as review comments.
-- After a push, watch the GitHub Actions run for the pushed commit until it finishes (`gh run list --branch <branch> --limit 1`, then `gh run watch <id> --exit-status`) and fix what fails: the local checks do not cover a clean `npm ci` on Linux.
-- Releasing (the version bump and the pull request from `develop` into `main`, whose push publishes npm, Storybook and a GitHub release) happens only when the owner asks for it.
+- `main` is the only branch. Pull requests into it are merged first; what a review finds is fixed afterwards in commits on `main`, not sent back as review comments.
+- After a push, watch the GitHub Actions runs it started until they finish (`gh run list --commit "$(git rev-parse HEAD)"`, then `gh run watch <id> --exit-status`) and fix what fails: the local checks do not cover a clean `npm ci` on Linux. On `main`, **Release** starts only once **Check** has completed, so watch Check, then the Release run that follows it.
+- When a push carries a version section, that Release run is the release: confirm the tag, the package on npm, the GitHub release and the `storybook` job. Report a failed run with its failing step's log (`gh run view <id> --log-failed`), and never re-run one without approval. When `storybook` alone failed, re-running that one job is the fix.
+
+## The changelog is the release button
+
+[`CHANGELOG.md`](CHANGELOG.md) is not documentation about releases, it is what causes them. A version section reaching `main` is a release request: Check passes, the Release workflow reads the newest section, and that version's tag, npm package, release notes and Storybook all follow from it. Nearly every push adds no section and releases nothing.
+
+- **There is no `[Unreleased]` section here, and adding one is not how to record a change.** The parser rejects it. The file gains a section only when a release is cut, written then from the commits since the last tag.
+- **Never add a version section unless the user asked for a release.** There is nowhere to park an entry: a section is a release.
+- An entry follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): the six categories in the specification's order, one line per change, written for the developer who uses the package. Internal work gets no entry.
+- A release may open with `### Highlights`, above the categories: the few bullets somebody skims to learn what it is about, each `- **Theme** - what they can now do, and where`. Nothing appears there that is not already an entry below, so it is written last, from the ledger. A release whose answer is "bug fixes" has none, and then the section is absent rather than thin.
+- Versions are `X.Y.Z` and move one step at a time. `npm run notes` prints what the release page would say.
+- `package.json` carries no version: the release job stamps it from the section, so the changelog stays the one place a version is decided.
+- Tags are the bare version, `1.11.0` without a `v`, like every release on the releases page.
 
 ## Design sources
 
@@ -46,4 +58,4 @@ dprint and oxlint settle formatting and lint. Beyond them:
 - Vite stays on 7 until `@laynezh/vite-plugin-lib-assets` and `vite-plugin-externalize-deps` support 8, and Storybook's build fails on Vite 8.
 - dprint stays on 0.66.3: 0.67.1 has no `@dprint/darwin-x64` package on npm, which makes `npm ci` fail on every platform.
 - TypeScript stays on 6, because api-extractor, which `unplugin-dts` bundles the declarations with, fails under 7.
-- The CSS ships as `lib/blueto.css`, which consumers import themselves; the JavaScript does not import it.
+- The CSS ships as `lib/blueto.css`, which consumers import themselves.

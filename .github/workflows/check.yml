@@ -1,29 +1,32 @@
-name: check
-run-name: Check
+name: Check
+
 on:
   pull_request:
-    branches:
-      - "develop"
   push:
     branches:
-      - "develop"
+      - main
+
 permissions:
   contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 26
-      - name: NPM install
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: ./.github/actions/node
+
+      - name: Install dependencies
         run: npm ci
-      - name: Check
+
+      - name: Format, lint, type-check and test, the changelog included
         run: npm run check
-      - name: Build
+
+      - name: Build the library
         run: npm run build
+
       - name: Build Storybook
         run: npm run build:storybook
