@@ -90,7 +90,7 @@
 }
 
 @mixin font-20($color: $grey-1, $weight: normal) {
-  @include bto-text($color: $color, $weight: $weight, $size: 20px, $lineHeight: 28px);
+  @include bto-text($color: $color, $weight: $weight, $size: 20px, $lineHeight: 30px);
 }
 
 @mixin font-20-sb($color: $grey-1) {

@@ -4,7 +4,9 @@ import bellBlack from "./bell-black.svg";
 import bellfilledBlack from "./bellfilled-black.svg";
 import benefitBlack from "./benefit-black.svg";
 import bestpriceBlack from "./bestprice-black.svg";
+import bundleBlack from "./bundle-black.svg";
 import bundleGreen from "./bundle-green.svg";
+import bundlePurple from "./bundle-purple.svg";
 import bundleWhite from "./bundle-white.svg";
 import calendarBlack from "./calendar-black.svg";
 import campsBlack from "./camps-black.svg";
@@ -15,7 +17,7 @@ import colors from "./colors.svg";
 import deliveryBlack from "./delivery-black.svg";
 import deliverycostBlack from "./deliverycost-black.svg";
 import deliveryexpress from "./deliveryexpress.svg";
-import deliveryroundedBlack from "./deliveryroundedBlack.svg";
+import deliveryroundedBlack from "./deliveryrounded-black.svg";
 import deliveryryrBlack from "./deliveryryr-black.svg";
 import discountBlack from "./discount-black.svg";
 import drillBlack from "./drill-black.svg";
@@ -31,6 +33,7 @@ import freeskiBlack from "./freeski-black.svg";
 import headsetBlack from "./headset-black.svg";
 import headsetBlue from "./headset-blue.svg";
 import headsetWhite from "./headset-white.svg";
+import helpOutlineBlue from "./help-outline-blue.svg";
 import jobsBlue from "./jobs-blue.svg";
 import legalBlack from "./legal-black.svg";
 import legalBlue from "./legal-blue.svg";
@@ -82,7 +85,9 @@ const support = {
 	bellfilledBlack,
 	benefitBlack,
 	bestpriceBlack,
+	bundleBlack,
 	bundleGreen,
+	bundlePurple,
 	bundleWhite,
 	calendarBlack,
 	campsBlack,
@@ -109,6 +114,7 @@ const support = {
 	headsetBlack,
 	headsetBlue,
 	headsetWhite,
+	helpOutlineBlue,
 	jobsBlue,
 	legalBlack,
 	legalBlue,

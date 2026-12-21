@@ -1,24 +1,22 @@
 import styles from "./ColorTile.module.scss";
 
-type Props = React.HTMLAttributes<HTMLElement> & {
-	color?: string;
-	name?: string;
+type Props = {
+	color: string;
+	name: string;
 };
 
-const ColorTile = ({ color, name, ...props }: Props) => (
+const ColorTile = ({ color, name }: Props) => (
 	<button
 		className={styles.wrapper}
 		onClick={() => {
-			if (!name) return;
-
 			navigator.clipboard.writeText(name);
 			alert(`Copied ${name} to clipboard!`);
 		}}
 		style={{ backgroundColor: color }}
-		{...props}
+		type="button"
 	>
 		{name}
-		<br />({color?.toUpperCase()})
+		<br />({color.toUpperCase()})
 	</button>
 );
 

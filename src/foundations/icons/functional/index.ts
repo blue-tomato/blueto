@@ -5,6 +5,7 @@ import arrowdownDefaultGrey from "./arrowdown-default-grey.svg";
 import arrowdownDefaultWhite from "./arrowdown-default-white.svg";
 import arrowdownFilledBlack from "./arrowdown-filled-black.svg";
 import arrowdownFilledGrey from "./arrowdown-filled-grey.svg";
+import arrowdownFilledPurple from "./arrowdown-filled-purple.svg";
 import arrowdownFilledWhite from "./arrowdown-filled-white.svg";
 import arrowleftDefaultBlack from "./arrowleft-default-black.svg";
 import arrowleftDefaultGrey from "./arrowleft-default-grey.svg";
@@ -12,6 +13,7 @@ import arrowleftDefaultWhite from "./arrowleft-default-white.svg";
 import arrowleftFilledBlack from "./arrowleft-filled-black.svg";
 import arrowleftFilledGreen from "./arrowleft-filled-green.svg";
 import arrowleftFilledGrey from "./arrowleft-filled-grey.svg";
+import arrowleftFilledPurple from "./arrowleft-filled-purple.svg";
 import arrowleftFilledWhite from "./arrowleft-filled-white.svg";
 import arrowrectangleleftFilledBlack from "./arrowrectangleleft-filled-black.svg";
 import arrowrectangleleftFilledGrey from "./arrowrectangleleft-filled-grey.svg";
@@ -23,12 +25,14 @@ import arrowrightDefaultWhite from "./arrowright-default-white.svg";
 import arrowrightFilledBlack from "./arrowright-filled-black.svg";
 import arrowrightFilledGreen from "./arrowright-filled-green.svg";
 import arrowrightFilledGrey from "./arrowright-filled-grey.svg";
+import arrowrightFilledPurple from "./arrowright-filled-purple.svg";
 import arrowrightFilledWhite from "./arrowright-filled-white.svg";
 import arrowupDefaultBlack from "./arrowup-default-black.svg";
 import arrowupDefaultGrey from "./arrowup-default-grey.svg";
 import arrowupDefaultWhite from "./arrowup-default-white.svg";
 import arrowupFilledBlack from "./arrowup-filled-black.svg";
 import arrowupFilledGrey from "./arrowup-filled-grey.svg";
+import arrowupFilledPurple from "./arrowup-filled-purple.svg";
 import arrowupFilledWhite from "./arrowup-filled-white.svg";
 import attentionFilledBlack from "./attention-filled-black.svg";
 import attentionFilledRed from "./attention-filled-red.svg";
@@ -83,6 +87,7 @@ import linkFilledWhite from "./link-filled-white.svg";
 import mailFilledBlack from "./mail-filled-black.svg";
 import mailFilledSky from "./mail-filled-sky.svg";
 import menuDefaultBlack from "./menu-default-black.svg";
+import menuDefaultBlue from "./menu-default-blue.svg";
 import paypalbuttonFilledGrey from "./paypalbutton-filled-grey.svg";
 import paypalbuttonFilledWhite from "./paypalbutton-filled-white.svg";
 import phoneFilledBlue from "./phone-filled-blue.svg";
@@ -132,6 +137,7 @@ const functional = {
 	arrowdownDefaultWhite,
 	arrowdownFilledBlack,
 	arrowdownFilledGrey,
+	arrowdownFilledPurple,
 	arrowdownFilledWhite,
 	arrowleftDefaultBlack,
 	arrowleftDefaultGrey,
@@ -139,6 +145,7 @@ const functional = {
 	arrowleftFilledBlack,
 	arrowleftFilledGreen,
 	arrowleftFilledGrey,
+	arrowleftFilledPurple,
 	arrowleftFilledWhite,
 	arrowrectangleleftFilledBlack,
 	arrowrectangleleftFilledGrey,
@@ -150,12 +157,14 @@ const functional = {
 	arrowrightFilledBlack,
 	arrowrightFilledGreen,
 	arrowrightFilledGrey,
+	arrowrightFilledPurple,
 	arrowrightFilledWhite,
 	arrowupDefaultBlack,
 	arrowupDefaultGrey,
 	arrowupDefaultWhite,
 	arrowupFilledBlack,
 	arrowupFilledGrey,
+	arrowupFilledPurple,
 	arrowupFilledWhite,
 	attentionFilledBlack,
 	attentionFilledRed,
@@ -210,6 +219,7 @@ const functional = {
 	mailFilledBlack,
 	mailFilledSky,
 	menuDefaultBlack,
+	menuDefaultBlue,
 	paypalbuttonFilledGrey,
 	paypalbuttonFilledWhite,
 	phoneFilledBlue,

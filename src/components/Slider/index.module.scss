@@ -33,9 +33,7 @@
 
   @media (min-width: 768px) {
     gap: var(--slider-gap);
-    grid-auto-columns: calc(
-      (100% - (var(--slider-columns) - 1) * var(--slider-gap) - $space-40) / var(--slider-columns)
-    );
+    grid-auto-columns: calc((100% - (var(--slider-columns) - 1) * var(--slider-gap) - 40px) / var(--slider-columns));
   }
 }
 

@@ -1,6 +1,8 @@
+@use "@/index.module.scss" as *;
+
 .wrapper {
   width: 128px;
-  padding: 32px 0;
+  padding: $space-32 0;
   border: 0;
   cursor: pointer;
 }
