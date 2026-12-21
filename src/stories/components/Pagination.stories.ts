@@ -23,8 +23,9 @@ const Default: StoryMeta<typeof Pagination> = {};
 
 const Minimum: StoryMeta<typeof Pagination> = {
 	args: {
+		disablePreviousButton: false,
 		infoText: undefined,
-		mainText: undefined,
+		mainText: "Page 2 of 14",
 		progressBar: undefined,
 	},
 };

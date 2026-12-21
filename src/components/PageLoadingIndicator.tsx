@@ -1,35 +1,45 @@
 import classNames from "classnames";
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./PageLoadingIndicator.module.scss";
 
-type Props = React.HTMLAttributes<HTMLDivElement> & {
+type Props = React.ComponentProps<"div"> & {
 	loading?: boolean;
 };
 
-const PageLoadingIndicator = forwardRef<HTMLDivElement, Props>(({ className, loading = false, ...props }, ref) => {
-	const [done, setDone] = useState(false);
-	const previousLoading = useRef(false);
+const showDelay = 500;
+
+const PageLoadingIndicator = ({ className, loading = false, ...props }: Props) => {
+	const [phase, setPhase] = useState<"done" | "hidden" | "loading">("hidden");
 
 	useEffect(() => {
-		const wasPreviouslyLoading = previousLoading.current;
-		previousLoading.current = loading;
+		if (!loading) {
+			setPhase((currentPhase) => (currentPhase === "loading" ? "done" : currentPhase));
 
-		if (wasPreviouslyLoading && !loading) setDone(true);
+			return undefined;
+		}
+
+		const timeout = window.setTimeout(() => setPhase("loading"), showDelay);
+
+		return () => window.clearTimeout(timeout);
 	}, [loading]);
 
 	return (
 		<div
-			ref={ref}
-			aria-hidden={!loading && !done}
-			aria-valuetext="Loading page..."
-			className={classNames(className, styles.wrapper, loading && styles.loading, done && styles.done)}
-			role="progressbar"
+			aria-hidden
+			className={classNames(
+				className,
+				styles.wrapper,
+				phase === "loading" && styles.loading,
+				phase === "done" && styles.done,
+			)}
 			{...props}
 		>
-			<div className={styles.bar} onAnimationEnd={() => setDone(false)} />
+			<div
+				className={styles.bar}
+				onAnimationEnd={() => setPhase((currentPhase) => (currentPhase === "done" ? "hidden" : currentPhase))}
+			/>
 		</div>
 	);
-});
+};
 
 export default PageLoadingIndicator;
-export type { Props as PageLoadingIndicatorProps };

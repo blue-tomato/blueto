@@ -1,43 +1,42 @@
-import { forwardRef, useState } from "react";
+import { useState } from "react";
 import Icon from "./Icon";
 import styles from "./PasswordField.module.scss";
 import TextField from "./TextField";
 
-type IconProp = React.ComponentProps<typeof Icon>["icon"];
+type Props = Omit<React.ComponentProps<typeof TextField>, "slots" | "type"> & {
+	revealText?: string;
+};
 
-type Props = React.ComponentProps<typeof TextField> & {};
-
-const PasswordField = forwardRef<HTMLLabelElement, Props>(({ ...props }, ref) => {
-	const [isFocused, setIsFocused] = useState(false);
+const PasswordField = ({ revealText = "Show password", ...props }: Props) => {
 	const [isRevealed, setIsRevealed] = useState(false);
-	const icon = {
-		"true,true": "functional.eyeclosedDefaultBlack",
-		"true,false": "functional.eyeopenDefaultBlack",
-		"false,true": "functional.eyeclosedDefaultGrey",
-		"false,false": "functional.eyeopenDefaultGrey",
-	}[[isFocused, isRevealed].toString()] as IconProp;
 
 	return (
 		<TextField
-			ref={ref}
-			onBlur={() => setIsFocused(false)}
-			onFocus={() => setIsFocused(true)}
 			slots={{
 				afterInput: (
-					<Icon
-						className={styles.icon}
-						icon={icon}
-						onClick={(event) => {
-							event.preventDefault();
-							setIsRevealed(!isRevealed);
-						}}
-					/>
+					<button
+						aria-label={revealText}
+						aria-pressed={isRevealed}
+						className={styles.revealButton}
+						onClick={() => setIsRevealed(!isRevealed)}
+						onMouseDown={(event) => event.preventDefault()}
+						type="button"
+					>
+						<Icon
+							className={styles.iconBlurred}
+							icon={isRevealed ? "functional.eyeclosedDefaultGrey" : "functional.eyeopenDefaultGrey"}
+						/>
+						<Icon
+							className={styles.iconFocused}
+							icon={isRevealed ? "functional.eyeclosedDefaultBlack" : "functional.eyeopenDefaultBlack"}
+						/>
+					</button>
 				),
 			}}
 			type={isRevealed ? "text" : "password"}
 			{...props}
 		/>
 	);
-});
+};
 
 export default PasswordField;

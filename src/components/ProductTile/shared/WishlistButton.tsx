@@ -3,16 +3,18 @@ import Icon from "@/components/Icon";
 import styles from "./WishlistButton.module.scss";
 
 type Props = {
-	active?: boolean;
-	onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
+	active: boolean;
+	addText: string;
+	onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
+	removeText: string;
 };
 
-const WishlistButton = ({ active = false, onClick }: Props) => (
+const WishlistButton = ({ active, addText, onClick, removeText }: Props) => (
 	<Button
-		variant="secondary-white"
-		className={styles.wishlistButton}
+		aria-label={active ? removeText : addText}
+		className={styles.button}
 		onClick={onClick}
-		aria-label={active ? "Remove from wishlist" : "Add to wishlist"}
+		variant="secondary-white"
 	>
 		<Icon icon={active ? "functional.heartFilledBlue" : "functional.heartFilledGrey"} />
 	</Button>

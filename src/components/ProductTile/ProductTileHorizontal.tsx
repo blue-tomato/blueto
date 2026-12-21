@@ -1,84 +1,88 @@
 import classNames from "classnames";
-import { forwardRef } from "react";
 import Icon from "@/components/Icon";
 import styles from "./ProductTileHorizontal.module.scss";
 import Price from "./shared/Price";
 
-export type Props = React.HTMLAttributes<HTMLDivElement> & {
+type Props = React.ComponentProps<"div"> & {
 	brandName: string;
-	productName: string;
-	price: number;
-	imageUrl: string;
-	imageAlt: string;
 	color: string;
-	size: string;
-	quantity: number;
+	colorText?: string;
+	imageAlt: string;
+	imageUrl: string;
 	onQuantityChange?: (quantity: number) => void;
 	onRemove?: () => void;
-	className?: string;
+	price: string;
+	productName: string;
+	quantity: number;
+	quantityText?: string;
+	removeText?: string;
+	size: string;
+	sizeText?: string;
 };
 
-const ProductTileHorizontal = forwardRef<HTMLDivElement, Props>(
-	(
-		{
-			brandName,
-			productName,
-			price,
-			imageUrl,
-			imageAlt,
-			color,
-			size,
-			quantity,
-			onQuantityChange,
-			onRemove,
-			className,
-			...props
-		},
-		ref,
-	) => {
-		const quantityOptions = Array.from({ length: 10 }, (_, i) => ({
-			label: `${i + 1}`,
-			value: i + 1,
-		}));
+const ProductTileHorizontal = ({
+	brandName,
+	className,
+	color,
+	colorText = "Color",
+	imageAlt,
+	imageUrl,
+	onQuantityChange,
+	onRemove,
+	price,
+	productName,
+	quantity,
+	quantityText = "Quantity",
+	removeText = "Remove product",
+	size,
+	sizeText = "Size",
+	...props
+}: Props) => (
+	<div className={classNames(className, styles.tile)} {...props}>
+		<img alt={imageAlt} className={styles.image} src={imageUrl} />
 
-		return (
-			<div ref={ref} className={classNames(styles.tile, className)} {...props}>
-				<img src={imageUrl} alt={imageAlt} className={styles.productImage} />
+		<div className={styles.info}>
+			<div className={styles.details}>
+				<p className={styles.brandName}>{brandName}</p>
+				<p className={styles.productName}>{productName}</p>
 
-				<div className={styles.infoContainer}>
-					<div className={styles.productDetails}>
-						<p className={styles.brandName}>{brandName}</p>
-						<p className={styles.productName}>{productName}</p>
-
-						<div className={styles.attributes}>
-							<span className={styles.attribute}>Farbe: {color}</span>
-							<span className={styles.attribute}>Größe: {size}</span>
-						</div>
-					</div>
-
-					<div className={styles.actionsContainer}>
-						<div className={styles.actions}>
-							<select value={quantity} onChange={(e) => onQuantityChange?.(Number(e.target.value))}>
-								{quantityOptions.map((option) => (
-									<option key={option.value} value={option.value}>
-										{option.label}
-									</option>
-								))}
-							</select>
-						</div>
-
-						<Price price={price} className={styles.priceContainer} />
-					</div>
-
-					{onRemove && (
-						<button className={styles.removeButton} onClick={onRemove} aria-label="Remove product">
-							<Icon icon="functional.closeDefaultBlack" />
-						</button>
-					)}
+				<div className={styles.attributes}>
+					<span className={styles.attribute}>
+						{colorText}: {color}
+					</span>
+					<span className={styles.attribute}>
+						{sizeText}: {size}
+					</span>
 				</div>
 			</div>
-		);
-	},
+
+			<div className={styles.actions}>
+				<span className={styles.quantity}>
+					<select
+						aria-label={quantityText}
+						className={styles.quantitySelect}
+						onChange={(event) => onQuantityChange?.(Number(event.target.value))}
+						value={quantity}
+					>
+						{Array.from({ length: Math.max(10, quantity) }, (_, index) => index + 1).map((option) => (
+							<option key={option} value={option}>
+								{option}
+							</option>
+						))}
+					</select>
+					<Icon className={styles.quantityIcon} icon="functional.arrowdownDefaultBlack" />
+				</span>
+
+				<Price className={styles.price} price={price} />
+			</div>
+
+			{onRemove && (
+				<button aria-label={removeText} className={styles.removeButton} onClick={onRemove} type="button">
+					<Icon className={styles.removeIcon} icon="functional.closeDefaultGrey" />
+				</button>
+			)}
+		</div>
+	</div>
 );
 
 export default ProductTileHorizontal;

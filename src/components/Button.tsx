@@ -1,53 +1,60 @@
 import classNames from "classnames";
-import { forwardRef } from "react";
 import styles from "./Button.module.scss";
-import Icon from "./Icon";
+import Icon, { type IconPath } from "./Icon";
 
-type IconProp = React.ComponentProps<typeof Icon>["icon"] | React.ReactElement;
-
-type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-	disabled?: boolean;
-	iconLeft?: IconProp;
-	iconRight?: IconProp;
+type Props = React.ComponentProps<"button"> & {
+	iconLeft?: IconPath | React.ReactElement;
+	iconRight?: IconPath | React.ReactElement;
 	loading?: boolean;
-	variant?: "primary" | "secondary" | "secondary-white" | "tertiary" | "tertiary-transparent" | "tertiary-grey";
+	variant?: "primary" | "secondary" | "secondary-white" | "tertiary" | "tertiary-transparent";
 };
 
-const Button = forwardRef<HTMLButtonElement, Props>(
-	(
-		{ children, className, disabled = false, iconLeft, iconRight, loading = false, variant = "primary", ...props },
-		ref,
-	) => (
-		<button
-			ref={ref}
-			className={classNames(
-				className,
-				styles.button,
-				variant === "secondary" && styles.secondary,
-				variant === "secondary-white" && styles.secondaryWhite,
-				variant === "tertiary" && styles.tertiary,
-				variant === "tertiary-transparent" && styles.tertiaryTransparent,
-				variant === "tertiary-grey" && styles.tertiaryGrey,
-				disabled && styles.disabled,
-			)}
-			disabled={disabled}
-			{...props}
-		>
-			{loading && (
-				<Icon
-					className={classNames(styles.icon, styles.loading)}
-					icon={
-						variant === "secondary-white" || variant === "tertiary" || variant === "tertiary-transparent"
-							? "functional.spinnerFilledBlack"
-							: "functional.spinnerFilledWhite"
-					}
-				/>
-			)}
-			{iconLeft && typeof iconLeft === "string" ? <Icon className={styles.icon} icon={iconLeft} /> : iconLeft}
-			{children}
-			{iconRight && typeof iconRight === "string" ? <Icon className={styles.icon} icon={iconRight} /> : iconRight}
-		</button>
-	),
+const renderIcon = (icon: IconPath | React.ReactElement | undefined) =>
+	typeof icon === "string" ? <Icon className={styles.icon} icon={icon} /> : icon;
+
+const Button = ({
+	children,
+	className,
+	disabled = false,
+	iconLeft,
+	iconRight,
+	loading = false,
+	onClick,
+	type = "button",
+	variant = "primary",
+	...props
+}: Props) => (
+	<button
+		aria-busy={loading || undefined}
+		aria-disabled={loading || undefined}
+		className={classNames(
+			className,
+			styles.button,
+			variant === "secondary" && styles.secondary,
+			variant === "secondary-white" && styles.secondaryWhite,
+			variant === "tertiary" && styles.tertiary,
+			variant === "tertiary-transparent" && styles.tertiaryTransparent,
+			disabled && styles.disabled,
+		)}
+		disabled={disabled}
+		onClick={loading ? (event) => event.preventDefault() : onClick}
+		type={type}
+		{...props}
+	>
+		{loading && (
+			<Icon
+				className={classNames(styles.icon, styles.loading)}
+				icon={
+					variant === "secondary-white" || variant === "tertiary" || variant === "tertiary-transparent"
+						? "functional.spinnerFilledBlack"
+						: "functional.spinnerFilledWhite"
+				}
+			/>
+		)}
+		{renderIcon(iconLeft)}
+		{children}
+		{renderIcon(iconRight)}
+	</button>
 );
 
 export default Button;

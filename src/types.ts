@@ -1,14 +1,12 @@
-import type { Meta } from "@storybook/react";
+import type { Meta } from "@storybook/react-vite";
 
-type StoryMetaParameters = {
-	links?: {
-		confluence?: string;
-		figma?: string;
+type StoryMeta<T> = Meta<T> & {
+	parameters?: {
+		links?: {
+			confluence?: string;
+			figma?: string;
+		};
 	};
 };
 
-type StoryMeta<T> = Meta<T> & {
-	parameters?: StoryMetaParameters;
-};
-
-export type { StoryMeta, StoryMetaParameters };
+export type { StoryMeta };

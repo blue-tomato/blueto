@@ -1,20 +1,21 @@
 import classNames from "classnames";
-import { forwardRef } from "react";
 import styles from "./Color.module.scss";
 
-type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-	color: string;
+type Props = React.ComponentProps<"button"> & {
 	active?: boolean;
+	color: string;
+	label: string;
 };
 
-const Color = forwardRef<HTMLButtonElement, Props>(({ color, active = false, className, ...props }, ref) => (
+const Color = ({ active = false, className, color, label, style, ...props }: Props) => (
 	<button
-		ref={ref}
-		className={classNames(styles.swatch, className, active && styles.active)}
-		style={{ backgroundColor: color }}
-		aria-label={`Color option: ${color}`}
+		aria-label={label}
+		aria-pressed={active}
+		className={classNames(className, styles.swatch, active && styles.active)}
+		style={{ backgroundColor: color, ...style }}
+		type="button"
 		{...props}
 	/>
-));
+);
 
 export default Color;

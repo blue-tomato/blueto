@@ -4,10 +4,10 @@ import styles from "./RadioButton.stories.module.scss";
 
 const Docs: StoryMeta<typeof RadioButton> = {
 	title: "BLUETO/components/RadioButton",
-	render: (props: React.ComponentProps<typeof RadioButton>) => (
+	render: (props) => (
 		<form className={styles.wrapper}>
-			<RadioButton inputProps={{ name: "radio-button", value: "1" }} {...props} />
-			<RadioButton inputProps={{ name: "radio-button", value: "2" }} {...props} />
+			<RadioButton name="radio-button" value="1" {...props} />
+			<RadioButton name="radio-button" value="2" {...props} />
 		</form>
 	),
 	args: {
@@ -20,7 +20,7 @@ const Docs: StoryMeta<typeof RadioButton> = {
 	parameters: {
 		links: {
 			confluence: "sAAnL",
-			figma: "rUIq4O2W7nCzofq3nFoURP/Components?node-id=167-126",
+			figma: "rUIq4O2W7nCzofq3nFoURP/BLUETO-Components?node-id=167-126",
 		},
 	},
 };

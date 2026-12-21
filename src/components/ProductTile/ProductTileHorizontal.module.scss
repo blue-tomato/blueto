@@ -1,128 +1,141 @@
 @use "@/index.module.scss" as *;
 
 .tile {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    text-decoration: none;
-    color: $grey-1;
-    width: 100%;
-    padding: 0 $space-16 0 0;
-    position: relative;
-    max-width: 351px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 351px;
+  background-color: $white;
+  color: $grey-1;
 
-    @media (min-width: 768px) {
-        max-width: 686px;
-    }
+  @include mediaQuery(s) {
+    max-width: 686px;
+  }
 }
 
-.product-image {
-    width: 87px;
-    aspect-ratio: 3/4;
-    object-fit: cover;
+.image {
+  width: 87px;
+  aspect-ratio: 114.64 / 159.6;
+  object-fit: cover;
 
-    @media (min-width: 768px) {
-        width: 114px;
-    }
+  @include mediaQuery(s) {
+    width: 114px;
+  }
 }
 
-.info-container {
-    display: flex;
-    flex-direction: column;
-    padding: $space-4 $space-16 $space-16 $space-16;
-    gap: $space-8;
-    flex: 1;
-    min-width: 0;
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $space-8;
+  min-width: 0;
+  padding: $space-4 $space-24 $space-16 $space-16;
 
-    @media (min-width: 768px) {
-        justify-content: space-between;
-    }
+  @include mediaQuery(s) {
+    justify-content: space-between;
+    padding-left: $space-24;
+  }
 }
 
-.product-details {
-    display: flex;
-    flex-direction: column;
-    @include font-14;
-    min-width: 0;
+.details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 
+  @include font-14;
 
-    @media (min-width: 768px) {
-        @include font-16;
-    }
+  @include mediaQuery(s) {
+    @include font-16;
+  }
 }
 
-.product-name {
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.brandName,
+.productName,
+.attribute {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.brand-name {
-    @include font-14-b;
-    margin: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.brandName {
+  @include font-14-b;
 
-    @media (min-width: 768px) {
-        @include font-16-b;
-    }
+  @include mediaQuery(s) {
+    @include font-16-b;
+  }
 }
 
 .attributes {
-    display: flex;
-    flex-direction: column;
-    gap: $space-4;
-}
-
-.attribute {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.actions-container {
-    display: flex;
-    flex-direction: column;
-    gap: $space-8;
-
-    @media (min-width: 768px) {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: $space-16;
-    }
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
 }
 
 .actions {
-    margin: $space-16 0;
-}
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
 
-.price-container {
-    display: flex;
-    flex-wrap: wrap;
+  @include mediaQuery(s) {
+    flex-direction: row;
     align-items: center;
-    gap: $space-8;
-    @include font-12-b;
-    align-self: flex-start;
-
-    @media (min-width: 768px) {
-        align-self: flex-end;
-        @include font-14-b;
-    }
+    justify-content: space-between;
+    gap: $space-16;
+  }
 }
 
-.remove-button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    position: absolute;
-    padding: $space-8 0 $space-8 $space-8;
-    top: 0;
-    right: $space-8;
+.quantity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin: $space-16 0;
+}
 
-    >img {
-        width: 12px;
-    }
+.quantitySelect {
+  width: 79px;
+  height: 26px;
+  padding: 0 $space-24 0 calc($space-8 - 1px);
+  border: 1px solid $grey-1;
+  border-radius: 0;
+  background-color: $white;
+  appearance: none;
+  cursor: pointer;
+
+  @include font-14-b;
+}
+
+.quantityIcon {
+  position: absolute;
+  right: $space-8;
+  width: 10px;
+  pointer-events: none;
+}
+
+.price {
+  align-self: flex-start;
+
+  @include font-14-b;
+
+  @include mediaQuery(s) {
+    align-self: flex-end;
+
+    @include font-16-b;
+  }
+}
+
+.removeButton {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 0 $space-8 $space-8;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.removeIcon {
+  width: 10px;
 }

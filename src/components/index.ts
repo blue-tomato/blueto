@@ -1,7 +1,9 @@
+export { default as Accordion } from "./Accordion";
 export { default as Breadcrumb } from "./Breadcrumb";
 export { default as Button } from "./Button";
 export { default as CategoryButton } from "./CategoryButton";
 export { default as Checkbox } from "./Checkbox";
+export { default as Dropdown } from "./Dropdown";
 export { default as Icon } from "./Icon";
 export { default as NotificationBanner } from "./NotificationBanner";
 export { default as PageLoadingIndicator } from "./PageLoadingIndicator";

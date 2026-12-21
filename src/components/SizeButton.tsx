@@ -1,36 +1,41 @@
 import classNames from "classnames";
-import { forwardRef } from "react";
-import Button from "./Button";
-import Icon from "./Icon";
+import Icon, { type IconPath } from "./Icon";
 import styles from "./SizeButton.module.scss";
 
-type IconProp = React.ComponentProps<typeof Icon>["icon"];
-
-type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+type Props = React.ComponentProps<"button"> & {
 	active?: boolean;
-	disabled?: boolean;
-	iconLeft?: IconProp;
-	iconRight?: IconProp;
+	iconLeft?: IconPath;
+	iconRight?: IconPath;
 };
 
-const SizeButton = forwardRef<HTMLButtonElement, Props>(
-	({ active = false, className, disabled = false, iconLeft, iconRight, ...props }, ref) => (
-		<Button
-			ref={ref}
-			className={classNames(
-				className,
-				styles.button,
-				active && disabled && styles.activeDisabled,
-				active && styles.active,
-				disabled && styles.disabled,
-				disabled && (iconLeft || iconRight) && styles.iconDisabled,
-			)}
-			disabled={disabled}
-			iconLeft={iconLeft && <Icon className={styles.icon} icon={iconLeft} />}
-			iconRight={iconRight && <Icon className={styles.icon} icon={iconRight} />}
-			{...props}
-		/>
-	),
+const SizeButton = ({
+	active = false,
+	children,
+	className,
+	disabled = false,
+	iconLeft,
+	iconRight,
+	type = "button",
+	...props
+}: Props) => (
+	<button
+		aria-pressed={active}
+		className={classNames(
+			className,
+			styles.button,
+			(iconLeft || iconRight) && styles.withIcon,
+			active && styles.active,
+			disabled && styles.disabled,
+			active && disabled && styles.activeDisabled,
+		)}
+		disabled={disabled}
+		type={type}
+		{...props}
+	>
+		{iconLeft && <Icon className={styles.icon} icon={iconLeft} />}
+		{children}
+		{iconRight && <Icon className={styles.icon} icon={iconRight} />}
+	</button>
 );
 
 export default SizeButton;

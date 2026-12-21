@@ -1,53 +1,57 @@
 @use "@/index.module.scss" as *;
 
 .button {
-  padding: $space-8 $space-16;
-  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-8;
+  padding: calc($space-8 - 1px) calc($space-16 - 1px);
   border: 1px solid $grey-1;
   border-radius: 3px;
+  background-color: transparent;
+  cursor: pointer;
 
   @include font-14;
 
   &:hover {
     background-color: $blue-4;
-    opacity: unset;
+  }
+}
+
+.withIcon {
+  border-color: $grey-3;
+  color: $grey-3;
+
+  &:hover {
+    border-color: $grey-1;
+    color: $grey-1;
   }
 }
 
 .active {
+  border-color: $grey-1;
   background-color: $blue-4;
 
   @include font-14-b;
 }
 
 .disabled {
+  border-color: $grey-3;
   background: linear-gradient(
     to bottom right,
-    hsla(0, 0%, 100%, 0) calc(50% - 1px),
+    transparent calc(50% - 1px),
     $grey-3 50%,
-    hsla(0, 0%, 100%, 0) calc(50% + 1px)
+    transparent calc(50% + 1px)
   );
-  border-color: $grey-3;
   color: $grey-3;
-
-  &:hover {
-    background-color: unset;
-  }
+  cursor: not-allowed;
 }
 
 .activeDisabled {
-  background: linear-gradient(
-    to bottom right,
-    hsla(0, 0%, 100%, 0) calc(50% - 1px),
-    $grey-2 50%,
-    hsla(0, 0%, 100%, 0) calc(50% + 1px)
-  );
   border-color: $grey-2;
-  color: $grey-2;
-}
+  background: linear-gradient(to bottom right, $grey-4 calc(50% - 1px), $grey-2 50%, $grey-4 calc(50% + 1px));
 
-.iconDisabled {
-  background: unset;
+  @include font-14-b($grey-3);
 }
 
 .icon {

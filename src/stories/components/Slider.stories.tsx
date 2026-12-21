@@ -1,5 +1,4 @@
-import ProductTileVertical from "@/components/ProductTile/ProductTileVertical";
-import Slider from "@/components/Slider";
+import { ProductTile, Slider } from "@/components";
 import type { StoryMeta } from "@/types";
 import styles from "./Slider.stories.module.scss";
 
@@ -9,8 +8,8 @@ const products = [
 	{
 		brandName: "Volcom Super Extended Brand Collection",
 		productName: "Pocket Dial Ultra Long Edition T-Shirt With Extra Details",
-		price: 34.95,
-		salePrice: 29.95,
+		price: "€ 34,95",
+		salePrice: "€ 29,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Volcom Pocket Dial T-Shirt",
@@ -20,8 +19,8 @@ const products = [
 	{
 		brandName: "A.LAB",
 		productName: "Jerry Womens Boxy T-Shirt",
-		price: 39.95,
-		salePrice: 29.95,
+		price: "€ 39,95",
+		salePrice: "€ 29,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499893_front.jpg-_qLzp3poLa1PJumH0qlPu758kpM/305499893+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "A.LAB Jerry Womens Boxy T-Shirt",
@@ -31,8 +30,8 @@ const products = [
 	{
 		brandName: "Carhartt WIP",
 		productName: "No Play Longsleeve",
-		price: 54.95,
-		salePrice: 39.95,
+		price: "€ 54,95",
+		salePrice: "€ 39,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499888_front.jpg-GbAxvgmiMiE3lxT-EuzKswZjQpg/305499888+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Carhartt WIP No Play Longsleeve",
@@ -42,8 +41,8 @@ const products = [
 	{
 		brandName: "Iriedaily",
 		productName: "Square Flowers T-Shirt",
-		price: 37.95,
-		salePrice: 29.95,
+		price: "€ 37,95",
+		salePrice: "€ 29,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499883_front.jpg-1AnoaRYeyR_DN2YL2w8iDGPNCA4/305499883+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Iriedaily Square Flowers T-Shirt",
@@ -53,8 +52,8 @@ const products = [
 	{
 		brandName: "Patagonia",
 		productName: "P-6 Logo Responsibili T-Shirt",
-		price: 1299.95,
-		salePrice: 999.95,
+		price: "€ 1299,95",
+		salePrice: "€ 999,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Patagonia P-6 Logo Responsibili T-Shirt",
@@ -64,8 +63,8 @@ const products = [
 	{
 		brandName: "Santa Cruz",
 		productName: "Classic Dot Tee",
-		price: 34.95,
-		salePrice: 27.95,
+		price: "€ 34,95",
+		salePrice: "€ 27,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499893_front.jpg-_qLzp3poLa1PJumH0qlPu758kpM/305499893+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Santa Cruz Classic Dot Tee",
@@ -75,8 +74,8 @@ const products = [
 	{
 		brandName: "Vans",
 		productName: "Off The Wall Tee",
-		price: 39.95,
-		salePrice: 29.95,
+		price: "€ 39,95",
+		salePrice: "€ 29,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499888_front.jpg-GbAxvgmiMiE3lxT-EuzKswZjQpg/305499888+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Vans Off The Wall Tee",
@@ -86,8 +85,8 @@ const products = [
 	{
 		brandName: "Burton",
 		productName: "Classic Mountain Tee",
-		price: 44.95,
-		salePrice: 34.95,
+		price: "€ 44,95",
+		salePrice: "€ 34,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499883_front.jpg-1AnoaRYeyR_DN2YL2w8iDGPNCA4/305499883+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Burton Classic Mountain Tee",
@@ -97,8 +96,8 @@ const products = [
 	{
 		brandName: "Roxy",
 		productName: "Whole Hearted Tee",
-		price: 27.95,
-		salePrice: 19.95,
+		price: "€ 27,95",
+		salePrice: "€ 19,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Roxy Whole Hearted Tee",
@@ -108,8 +107,8 @@ const products = [
 	{
 		brandName: "Element",
 		productName: "Blazin Tee",
-		price: 32.95,
-		salePrice: 24.95,
+		price: "€ 32,95",
+		salePrice: "€ 24,95",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499893_front.jpg-_qLzp3poLa1PJumH0qlPu758kpM/305499893+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "Element Blazin Tee",
@@ -161,21 +160,19 @@ const Docs: StoryMeta<typeof Slider> = {
 	title: "BLUETO/components/Slider",
 	component: Slider,
 	args: {
-		columns: 4,
+		columns: 5,
 		gap: 16,
 		mobileColumns: 2,
 	},
 	parameters: {
 		links: {
-			confluence: "...",
-			figma: "...",
+			confluence: "AYCThg",
+			figma: "rUIq4O2W7nCzofq3nFoURP/BLUETO-Components?node-id=2616-673",
 		},
 	},
 };
 
-export default Docs;
-
-export const Default: StoryMeta<typeof Slider> = {
+const Default: StoryMeta<typeof Slider> = {
 	render: (args) => (
 		<div className={styles.container}>
 			<Slider {...args}>
@@ -189,7 +186,7 @@ export const Default: StoryMeta<typeof Slider> = {
 	),
 };
 
-export const ProductSlider: StoryMeta<typeof Slider> = {
+const ProductSlider: StoryMeta<typeof Slider> = {
 	args: {
 		columns: 5,
 		label: "Recommended products",
@@ -198,14 +195,14 @@ export const ProductSlider: StoryMeta<typeof Slider> = {
 		<div className={styles.container}>
 			<Slider {...args}>
 				{products.map((product) => (
-					<ProductTileVertical key={`${product.brandName}-${product.productName}`} {...product} />
+					<ProductTile key={`${product.brandName}-${product.productName}`} {...product} />
 				))}
 			</Slider>
 		</div>
 	),
 };
 
-export const TopicSlider: StoryMeta<typeof Slider> = {
+const TopicSlider: StoryMeta<typeof Slider> = {
 	args: {
 		columns: 4,
 		label: "Shop by category",
@@ -232,7 +229,7 @@ export const TopicSlider: StoryMeta<typeof Slider> = {
 	),
 };
 
-export const FewItems: StoryMeta<typeof Slider> = {
+const FewItems: StoryMeta<typeof Slider> = {
 	render: (args) => (
 		<div className={styles.container}>
 			<Slider {...args}>
@@ -246,7 +243,7 @@ export const FewItems: StoryMeta<typeof Slider> = {
 	),
 };
 
-export const EndReached: StoryMeta<typeof Slider> = {
+const EndReached: StoryMeta<typeof Slider> = {
 	args: {
 		columns: 4,
 		label: "Sale products",
@@ -256,14 +253,14 @@ export const EndReached: StoryMeta<typeof Slider> = {
 		<div className={styles.container}>
 			<Slider {...args}>
 				{products.slice(0, 6).map((product) => (
-					<ProductTileVertical key={`${product.brandName}-${product.productName}`} {...product} />
+					<ProductTile key={`${product.brandName}-${product.productName}`} {...product} />
 				))}
 			</Slider>
 		</div>
 	),
 };
 
-export const FullBleed: StoryMeta<typeof Slider> = {
+const FullBleed: StoryMeta<typeof Slider> = {
 	args: {
 		columns: 5,
 		label: "Recommended products",
@@ -278,9 +275,12 @@ export const FullBleed: StoryMeta<typeof Slider> = {
 			</div>
 			<Slider {...args} className={styles.fullBleedSlider}>
 				{products.map((product) => (
-					<ProductTileVertical key={`${product.brandName}-${product.productName}`} {...product} />
+					<ProductTile key={`${product.brandName}-${product.productName}`} {...product} />
 				))}
 			</Slider>
 		</div>
 	),
 };
+
+export default Docs;
+export { Default, EndReached, FewItems, FullBleed, ProductSlider, TopicSlider };

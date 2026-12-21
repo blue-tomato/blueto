@@ -1,14 +1,14 @@
 @use "@/index.module.scss" as *;
 
 .wrapper {
-	background-color: $grey-1;
+  background-color: $grey-1;
 }
 
 .text {
-	position: sticky;
-	left: 0;
-	padding: $space-16 $space-8;
-	float: left;
+  position: sticky;
+  left: 0;
+  padding: $space-16 $space-8;
+  float: left;
 
-	@include font-14-b($white);
+  @include font-14-b($white);
 }

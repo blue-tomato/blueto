@@ -2,14 +2,18 @@ import classNames from "classnames";
 import Icon from "@/components/Icon";
 import styles from "./NavigationButton.module.scss";
 
-type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+type Props = Omit<React.ComponentProps<"button">, "disabled"> & {
 	direction: "next" | "previous";
+	disabled: boolean;
+	label: string;
 };
 
-const NavigationButton = ({ className, direction, ...props }: Props) => (
+const NavigationButton = ({ className, direction, disabled, label, onClick, ...props }: Props) => (
 	<button
-		aria-label={direction === "previous" ? "Previous items" : "Next items"}
-		className={classNames(className, styles.button)}
+		aria-disabled={disabled}
+		aria-label={label}
+		className={classNames(className, styles.button, disabled && styles.disabled)}
+		onClick={disabled ? undefined : onClick}
 		type="button"
 		{...props}
 	>

@@ -4,9 +4,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
-  padding: 32px;
-  font-family: Open Sans, Helvetica, Arial, sans-serif;
+  gap: $space-32;
+  padding: $space-32;
+  font-family: "Open Sans", Helvetica, Arial, sans-serif;
 }
 
 .header {
@@ -15,18 +15,19 @@
 
 .button {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: $space-8;
   border: 0;
   background-color: unset;
   cursor: pointer;
 }
 
+.name {
+  width: 96px;
+  text-align: right;
+}
+
 .box {
   height: 16px;
   background-color: $sky-1;
-}
-
-.row {
-  display: flex;
-  gap: 16px;
 }

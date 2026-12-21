@@ -5,15 +5,15 @@ import styles from "./Tooltip.stories.module.scss";
 
 const Docs: StoryMeta<typeof Tooltip> = {
 	title: "BLUETO/components/Tooltip",
-	render: (props: React.ComponentProps<typeof Tooltip>) => {
-		const id = useId().slice(1, -1);
+	render: (props) => {
+		const id = useId();
 
 		return (
 			<>
-				<Button id={id} className={styles.button}>
+				<Button className={styles.button} data-tooltip-id={id}>
 					Hover me!
 				</Button>
-				<Tooltip anchorSelect={`#${id}`} {...props} />
+				<Tooltip {...props} id={id} />
 			</>
 		);
 	},

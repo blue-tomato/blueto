@@ -1,0 +1,88 @@
+@use "@/index.module.scss" as *;
+
+.container {
+  max-width: 1280px;
+  width: 100%;
+}
+
+.fullBleedPage {
+  width: 100%;
+}
+
+.fullBleedContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $space-16;
+}
+
+.fullBleedHeading {
+  @include font-24-b;
+  margin: 0 0 $space-16;
+}
+
+.fullBleedSlider {
+  --slider-bleed-offset: calc((100vw - 1200px) / 2 + #{$space-16});
+
+  @media (max-width: 1232px) {
+    --slider-bleed-offset: #{$space-16};
+  }
+
+  > div > ul {
+    padding-left: var(--slider-bleed-offset);
+    padding-right: var(--slider-bleed-offset);
+    scroll-padding-left: var(--slider-bleed-offset);
+  }
+
+  > div > button:first-of-type {
+    left: var(--slider-bleed-offset);
+  }
+
+  > div > button:last-of-type {
+    right: var(--slider-bleed-offset);
+  }
+}
+
+.placeholderCard {
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: $space-16;
+  @include font-16-b($white);
+}
+
+.topicCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+  cursor: pointer;
+  text-decoration: none;
+  color: $grey-1;
+
+  &:hover .topic-label {
+    text-decoration: underline;
+  }
+}
+
+.topicSlider {
+  @include mediaQuery(xs) {
+    > div > ul {
+      grid-auto-columns: 55%;
+    }
+  }
+}
+
+.topicImage {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+.topicLabel {
+  @include font-14-b;
+
+  @include mediaQuery(s) {
+    @include font-16-b;
+  }
+}

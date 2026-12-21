@@ -1,0 +1,108 @@
+@use "@/index.module.scss" as *;
+
+.wrapper {
+  --dropdown-border: #{$grey-3};
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  width: fit-content;
+}
+
+.trigger,
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc($space-8 - 1px) calc($space-16 - 1px);
+}
+
+.trigger {
+  position: relative;
+  width: 100%;
+  background-color: $white;
+  border: 1px solid var(--dropdown-border);
+  cursor: pointer;
+  user-select: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 44px;
+    min-height: 100%;
+    transform: translateY(-50%);
+  }
+}
+
+.text {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.leadingIcon {
+  flex-shrink: 0;
+  width: 14px;
+  height: auto;
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: $space-16;
+  height: auto;
+}
+
+.list {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  background-color: $white;
+  border: 1px solid var(--dropdown-border);
+}
+
+.option {
+  min-height: 44px;
+  background-color: $white;
+  cursor: pointer;
+}
+
+.optionActive {
+  background-color: $grey-4;
+}
+
+.large {
+  .trigger,
+  .option {
+    @include font-14-b;
+  }
+}
+
+.small {
+  .trigger,
+  .option {
+    @include font-12-b;
+  }
+}
+
+.open {
+  --dropdown-border: #{$grey-1};
+}
+
+.disabled {
+  .trigger {
+    cursor: not-allowed;
+    background-color: $grey-4;
+    color: $grey-2;
+  }
+
+  .arrow,
+  .leadingIcon {
+    opacity: 0.5;
+  }
+}

@@ -1,29 +1,38 @@
 @use "@/index.module.scss" as *;
 
-.price-container {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: $space-4;
-    row-gap: 0;
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: $space-4;
 
-    @include font-12-b;
+  @include font-12-b;
 
-    @media (min-width: 768px) {
-        column-gap: $space-8;
-        @include font-14-b;
-    }
+  @include mediaQuery(s) {
+    column-gap: $space-8;
+
+    @include font-14-b;
+  }
 }
 
-.price-original,
-.sale-price {
-    white-space: nowrap;
+.originalPrice,
+.salePrice {
+  white-space: nowrap;
 }
 
-.price-original {
-    text-decoration-line: line-through;
+.originalPrice {
+  text-decoration-line: line-through;
 }
 
-.sale-price {
-    color: $red-1;
+.salePrice {
+  color: $red-1;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

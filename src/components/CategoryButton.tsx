@@ -1,28 +1,32 @@
 import classNames from "classnames";
-import { forwardRef } from "react";
-import Button from "./Button";
 import styles from "./CategoryButton.module.scss";
 
-type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+type Props = React.ComponentProps<"button"> & {
 	active?: boolean;
-	color?: "white" | "grey";
+	color?: "grey" | "white";
 	size?: "large" | "small";
 };
 
-const CategoryButton = forwardRef<HTMLButtonElement, Props>(
-	({ active = false, className, color = "white", size = "large", ...props }, ref) => (
-		<Button
-			ref={ref}
-			className={classNames(
-				className,
-				styles.button,
-				active && styles.active,
-				color === "grey" && styles.grey,
-				size === "small" && styles.small,
-			)}
-			{...props}
-		/>
-	),
+const CategoryButton = ({
+	active = false,
+	className,
+	color = "white",
+	size = "large",
+	type = "button",
+	...props
+}: Props) => (
+	<button
+		aria-pressed={active}
+		className={classNames(
+			className,
+			styles.button,
+			color === "grey" && styles.grey,
+			size === "small" && styles.small,
+			active && styles.active,
+		)}
+		type={type}
+		{...props}
+	/>
 );
 
 export default CategoryButton;

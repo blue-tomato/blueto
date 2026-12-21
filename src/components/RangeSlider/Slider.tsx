@@ -1,69 +1,65 @@
 import classNames from "classnames";
-import { useRef } from "react";
-import { transformRange } from "@/utils";
 import styles from "./Slider.module.scss";
 
-type Props = React.HTMLAttributes<HTMLDivElement> & {
-	max?: number;
-	min?: number;
-	maxValue?: number;
-	minValue?: number;
+type Props = {
+	className?: string;
+	max: number;
+	maxText: string;
+	maxValue: number;
+	min: number;
+	minText: string;
+	minValue: number;
 	onMaxValueChange?: (value: number) => void;
 	onMinValueChange?: (value: number) => void;
 };
 
 const Slider = ({
 	className,
-	max = 100,
-	min = 0,
-	maxValue = max,
-	minValue = min,
+	max,
+	maxText,
+	maxValue,
+	min,
+	minText,
+	minValue,
 	onMaxValueChange,
 	onMinValueChange,
-	...props
 }: Props) => {
-	const trackRef = useRef<HTMLDivElement>(null);
-	const width = trackRef.current?.clientWidth ?? 0;
+	const toPercent = (value: number) => (max === min ? 0 : ((value - min) / (max - min)) * 100);
 
 	return (
-		<div className={classNames(className, styles.wrapper)} {...props}>
-			<div ref={trackRef} className={styles.track}>
+		<div className={classNames(className, styles.wrapper)}>
+			<div className={styles.track}>
 				<div
 					className={styles.trackSelected}
-					style={{
-						left: transformRange(min, max, 0, width, minValue),
-						right: width - transformRange(min, max, 0, width, maxValue),
-					}}
+					style={{ left: `${toPercent(minValue)}%`, right: `${100 - toPercent(maxValue)}%` }}
 				/>
 			</div>
 
 			<input
-				type="range"
+				aria-label={minText}
 				className={styles.range}
 				max={max}
 				min={min}
-				value={minValue}
 				onChange={(event) => {
-					const newMin = Number(event.target.value);
+					const value = Number(event.target.value);
 
-					if (newMin >= maxValue) return;
-
-					onMinValueChange?.(newMin);
+					if (value < maxValue) onMinValueChange?.(value);
 				}}
+				type="range"
+				value={minValue}
 			/>
 			<input
-				type="range"
+				aria-label={maxText}
 				className={styles.range}
 				max={max}
 				min={min}
-				value={maxValue}
 				onChange={(event) => {
-					const newMax = Number(event.target.value);
+					const value = Number(event.target.value);
 
-					if (newMax <= minValue) return;
-
-					onMaxValueChange?.(newMax);
+					if (value > minValue) onMaxValueChange?.(value);
 				}}
+				type="range"
+				value={maxValue}
 			/>
 		</div>
 	);

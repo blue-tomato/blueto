@@ -2,22 +2,30 @@ import classNames from "classnames";
 import styles from "./Price.module.scss";
 
 type Props = {
-	price: number;
-	salePrice?: number;
 	className?: string;
+	originalPriceText?: string;
+	price: string;
+	salePrice?: string;
+	salePriceText?: string;
 };
 
-const Price = ({ price, salePrice, className }: Props) => {
-	if (salePrice && salePrice < price) {
-		return (
-			<div className={classNames(styles.priceContainer, className)}>
-				<span className={styles.priceOriginal}>€ {price.toFixed(2).replace(".", ",")}</span>
-				<span className={styles.salePrice}>€ {salePrice.toFixed(2).replace(".", ",")}</span>
-			</div>
-		);
-	}
-
-	return <div className={classNames(styles.priceContainer, className)}>€ {price.toFixed(2).replace(".", ",")}</div>;
-};
+const Price = ({ className, originalPriceText, price, salePrice, salePriceText }: Props) => (
+	<div className={classNames(className, styles.price)}>
+		{salePrice ? (
+			<>
+				<span className={styles.originalPrice}>
+					<span className={styles.visuallyHidden}>{originalPriceText} </span>
+					{price}
+				</span>
+				<span className={styles.salePrice}>
+					<span className={styles.visuallyHidden}>{salePriceText} </span>
+					{salePrice}
+				</span>
+			</>
+		) : (
+			price
+		)}
+	</div>
+);
 
 export default Price;

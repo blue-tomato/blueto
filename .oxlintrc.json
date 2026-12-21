@@ -1,0 +1,51 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "react", "jsx-a11y", "unicorn", "oxc", "import"],
+	"categories": {
+		"correctness": "error"
+	},
+	"env": {
+		"browser": true,
+		"es2024": true
+	},
+	"globals": {
+		"React": "readonly"
+	},
+	"ignorePatterns": ["lib", "node_modules", "storybook-static"],
+	"rules": {
+		"jsx-a11y/alt-text": "off",
+		"jsx-a11y/click-events-have-key-events": "off",
+		"jsx-a11y/label-has-associated-control": "off",
+		"jsx-a11y/no-static-element-interactions": "error",
+		"jsx-a11y/prefer-tag-over-role": "off",
+		"no-unused-vars": [
+			"warn",
+			{
+				"ignoreRestSiblings": true
+			}
+		],
+		"react/button-has-type": "off",
+		"react/exhaustive-deps": "error",
+		"react/no-array-index-key": "error",
+		"react/refs": "off",
+		"react/rules-of-hooks": "error",
+		"react/set-state-in-effect": "off",
+		"unicorn/filename-case": [
+			"error",
+			{
+				"cases": {
+					"camelCase": true,
+					"pascalCase": true
+				}
+			}
+		]
+	},
+	"overrides": [
+		{
+			"files": ["**/*.stories.tsx"],
+			"rules": {
+				"react/rules-of-hooks": "off"
+			}
+		}
+	]
+}

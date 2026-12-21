@@ -1,32 +1,38 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button, Skeleton } from "@/components";
 import type { StoryMeta } from "@/types";
 import styles from "./Skeleton.stories.module.scss";
+
+const lengthDescription = "Accepts any CSS value: number (`200`), percentage (`50%`), or CSS unit (`10em`, `20rem`).";
 
 const Docs: StoryMeta<typeof Skeleton> = {
 	title: "BLUETO/components/Skeleton",
 	component: Skeleton,
 	args: {
-		variant: "text",
 		animation: "pulse",
+		lines: 1,
 		loaded: false,
+		variant: "text",
 	},
 	argTypes: {
-		variant: {
-			control: "radio",
-			options: ["text", "circular", "rectangular"],
-		},
 		animation: {
 			control: "radio",
-			options: ["pulse", "wave", "none"],
-		},
-		width: {
-			control: "text",
-			description: "Accepts any CSS value: number (`200`), percentage (`50%`), or CSS unit (`10em`, `20rem`).",
+			options: ["none", "pulse", "wave"],
 		},
 		height: {
 			control: "text",
-			description: "Accepts any CSS value: number (`200`), percentage (`50%`), or CSS unit (`10em`, `20rem`).",
+			description: lengthDescription,
+		},
+		lines: {
+			description: "Number of lines a text skeleton shows; the last one is shorter.",
+		},
+		variant: {
+			control: "radio",
+			options: ["circular", "rectangular", "text"],
+		},
+		width: {
+			control: "text",
+			description: lengthDescription,
 		},
 	},
 	parameters: {
@@ -38,29 +44,67 @@ const Docs: StoryMeta<typeof Skeleton> = {
 
 const Default: StoryMeta<typeof Skeleton> = {};
 
-const TextLines: StoryMeta<typeof Skeleton> = {
+const Circular: StoryMeta<typeof Skeleton> = {
+	args: {
+		height: 64,
+		variant: "circular",
+		width: 64,
+	},
+};
+
+const ProductTileSkeleton: StoryMeta<typeof Skeleton> = {
 	render: (props) => (
-		<div className={styles.container}>
-			<Skeleton {...props} />
-			<Skeleton {...props} />
-			<Skeleton {...props} width="80%" />
+		<div className={styles.section}>
+			{[
+				{ label: "Mobile", tiles: 4 },
+				{ label: "Desktop", tiles: 8 },
+			].map((layout) => (
+				<div key={layout.label}>
+					<div className={styles.label}>{layout.label}</div>
+					<div className={layout.label === "Mobile" ? styles.gridMobile : styles.gridDesktop}>
+						{Array.from({ length: layout.tiles }, (_, index) => index + 1).map((tile) => (
+							<div key={tile} className={styles.productTile}>
+								<Skeleton {...props} variant="rectangular" />
+								<Skeleton {...props} variant="text" width="40%" />
+								<Skeleton {...props} variant="text" />
+								<Skeleton {...props} variant="text" width="30%" />
+							</div>
+						))}
+					</div>
+				</div>
+			))}
 		</div>
 	),
 };
 
-const Circular: StoryMeta<typeof Skeleton> = {
+const Rectangular: StoryMeta<typeof Skeleton> = {
 	args: {
-		variant: "circular",
-		width: 64,
-		height: 64,
+		height: 200,
+		variant: "rectangular",
+		width: 300,
 	},
 };
 
-const Rectangular: StoryMeta<typeof Skeleton> = {
+const TextLines: StoryMeta<typeof Skeleton> = {
+	render: (props) => (
+		<div className={styles.container}>
+			<Skeleton {...props} />
+		</div>
+	),
 	args: {
-		variant: "rectangular",
-		width: 300,
-		height: 200,
+		lines: 3,
+	},
+};
+
+const WaveAnimation: StoryMeta<typeof Skeleton> = {
+	render: (props) => (
+		<div className={styles.container}>
+			<Skeleton {...props} />
+		</div>
+	),
+	args: {
+		animation: "wave",
+		lines: 3,
 	},
 };
 
@@ -68,32 +112,28 @@ const WithContent: StoryMeta<typeof Skeleton> = {
 	render: (props) => {
 		const [loaded, setLoaded] = useState(false);
 
-		useEffect(() => {
-			setLoaded(false);
-		}, [props.animation]);
-
 		return (
 			<div className={styles.section}>
-				<Button variant="secondary" onClick={() => setLoaded((prev) => !prev)}>
+				<Button onClick={() => setLoaded(!loaded)} variant="secondary">
 					{loaded ? "Reset" : "Simulate Load"}
 				</Button>
 				<div className={styles.tileWrapper}>
-					<Skeleton variant="rectangular" loaded={loaded} animation={props.animation}>
+					<Skeleton animation={props.animation} loaded={loaded} variant="rectangular">
 						<img
+							alt="P-6 Logo Responsibili T-Shirt"
 							className={styles.tileImage}
 							src="https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1"
-							alt="P-6 Logo Responsibili T-Shirt"
 						/>
 					</Skeleton>
 					<div className={styles.tileInfo}>
-						<Skeleton variant="text" width="40%" loaded={loaded} animation={props.animation}>
+						<Skeleton animation={props.animation} loaded={loaded} variant="text" width="40%">
 							<strong>Patagonia</strong>
 						</Skeleton>
-						<Skeleton variant="text" loaded={loaded} animation={props.animation}>
+						<Skeleton animation={props.animation} loaded={loaded} variant="text">
 							<span>P-6 Logo Responsibili T-Shirt</span>
 						</Skeleton>
-						<Skeleton variant="text" width="30%" loaded={loaded} animation={props.animation}>
-							<strong>&euro; 80.95</strong>
+						<Skeleton animation={props.animation} loaded={loaded} variant="text" width="30%">
+							<strong>&euro; 80,95</strong>
 						</Skeleton>
 					</div>
 				</div>
@@ -102,72 +142,5 @@ const WithContent: StoryMeta<typeof Skeleton> = {
 	},
 };
 
-const WaveAnimation: StoryMeta<typeof Skeleton> = {
-	render: (props) => (
-		<div className={styles.container}>
-			<Skeleton {...props} />
-			<Skeleton {...props} />
-			<Skeleton {...props} width="60%" />
-		</div>
-	),
-	args: {
-		animation: "wave",
-	},
-};
-
-const PulseAnimation: StoryMeta<typeof Skeleton> = {
-	render: (props) => (
-		<div className={styles.container}>
-			<Skeleton {...props} />
-			<Skeleton {...props} width="90%" />
-		</div>
-	),
-	args: {
-		animation: "pulse",
-	},
-};
-
-const ProductTileSkeleton: StoryMeta<typeof Skeleton> = {
-	render: (props) => (
-		<div className={styles.section}>
-			<div>
-				<div className={styles.label}>Mobile</div>
-				<div className={styles.gridMobile}>
-					{Array.from({ length: 4 }).map((_, i) => (
-						<div key={`mobile-${i}`} className={styles.productTile}>
-							<Skeleton {...props} variant="rectangular" />
-							<Skeleton {...props} variant="text" width="40%" />
-							<Skeleton {...props} variant="text" />
-							<Skeleton {...props} variant="text" width="30%" />
-						</div>
-					))}
-				</div>
-			</div>
-			<div>
-				<div className={styles.label}>Desktop</div>
-				<div className={styles.gridDesktop}>
-					{Array.from({ length: 8 }).map((_, i) => (
-						<div key={`desktop-${i}`} className={styles.productTile}>
-							<Skeleton {...props} variant="rectangular" />
-							<Skeleton {...props} variant="text" width="40%" />
-							<Skeleton {...props} variant="text" />
-							<Skeleton {...props} variant="text" width="30%" />
-						</div>
-					))}
-				</div>
-			</div>
-		</div>
-	),
-};
-
 export default Docs;
-export {
-	Default,
-	TextLines,
-	Circular,
-	Rectangular,
-	WithContent,
-	WaveAnimation,
-	PulseAnimation,
-	ProductTileSkeleton,
-};
+export { Circular, Default, ProductTileSkeleton, Rectangular, TextLines, WaveAnimation, WithContent };
