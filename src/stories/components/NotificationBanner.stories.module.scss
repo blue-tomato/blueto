@@ -1,7 +1,7 @@
 @use "@/index.module.scss" as *;
 
 .container {
-  @media (max-width: 768px) {
+  @include mediaQuery(xs) {
     position: relative;
     top: 150px;
   }
