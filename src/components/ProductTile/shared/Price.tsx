@@ -3,16 +3,24 @@ import styles from "./Price.module.scss";
 
 type Props = {
 	className?: string;
+	originalPriceText?: string;
 	price: string;
 	salePrice?: string;
+	salePriceText?: string;
 };
 
-const Price = ({ className, price, salePrice }: Props) => (
+const Price = ({ className, originalPriceText, price, salePrice, salePriceText }: Props) => (
 	<div className={classNames(className, styles.price)}>
 		{salePrice ? (
 			<>
-				<span className={styles.originalPrice}>{price}</span>
-				<span className={styles.salePrice}>{salePrice}</span>
+				<span className={styles.originalPrice}>
+					<span className={styles.visuallyHidden}>{originalPriceText} </span>
+					{price}
+				</span>
+				<span className={styles.salePrice}>
+					<span className={styles.visuallyHidden}>{salePriceText} </span>
+					{salePrice}
+				</span>
 			</>
 		) : (
 			price

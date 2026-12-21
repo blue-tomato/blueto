@@ -10,6 +10,7 @@ type Props = {
 
 const OptionRow = ({ children, className, moreText }: Props) => {
 	const measureRef = useRef<HTMLDivElement>(null);
+	const rowRef = useRef<HTMLDivElement>(null);
 	const [isExpanded, setIsExpanded] = useState(false);
 	const [visibleCount, setVisibleCount] = useState(children.length);
 
@@ -46,12 +47,17 @@ const OptionRow = ({ children, className, moreText }: Props) => {
 
 	const hiddenCount = children.length - visibleCount;
 
+	const expand = () => {
+		setIsExpanded(true);
+		requestAnimationFrame(() => (rowRef.current?.children[visibleCount] as HTMLElement | undefined)?.focus());
+	};
+
 	return (
 		<div className={classNames(className, styles.wrapper)}>
-			<div className={classNames(styles.row, isExpanded && styles.expanded)}>
+			<div ref={rowRef} className={classNames(styles.row, isExpanded && styles.expanded)}>
 				{isExpanded ? children : children.slice(0, visibleCount)}
 				{!isExpanded && hiddenCount > 0 && (
-					<button className={styles.more} onClick={() => setIsExpanded(true)} type="button">
+					<button className={styles.more} onClick={expand} type="button">
 						{moreText(hiddenCount)}
 					</button>
 				)}

@@ -31,9 +31,11 @@ type Props = React.ComponentProps<"div"> & {
 	imageUrl: string;
 	moreText?: (count: number) => string;
 	onWishlistClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+	originalPriceText?: string;
 	price: string;
 	productName: string;
 	salePrice?: string;
+	salePriceText?: string;
 	sizes?: SizeOption[];
 	wishlistActive?: boolean;
 	wishlistAddText?: string;
@@ -50,9 +52,11 @@ const ProductTileVertical = ({
 	imageUrl,
 	moreText = (count) => `+${count} more`,
 	onWishlistClick,
+	originalPriceText = "Original price",
 	price,
 	productName,
 	salePrice,
+	salePriceText = "Sale price",
 	sizes = [],
 	wishlistActive = false,
 	wishlistAddText = "Add to wishlist",
@@ -98,7 +102,7 @@ const ProductTileVertical = ({
 				</a>
 			</h3>
 
-			<Price price={price} salePrice={salePrice} />
+			<Price originalPriceText={originalPriceText} price={price} salePrice={salePrice} salePriceText={salePriceText} />
 
 			{colors.length > 0 && (
 				<OptionRow className={styles.options} moreText={moreText}>
