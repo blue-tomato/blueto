@@ -1,70 +1,68 @@
 @use "@/index.module.scss" as *;
 
 .tile {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  text-decoration: none;
-  color: $grey-1;
-  width: 100%;
-  padding: 0 $space-16 0 0;
   position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
   max-width: 351px;
+  background-color: $white;
+  color: $grey-1;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     max-width: 686px;
   }
 }
 
-.product-image {
+.image {
   width: 87px;
-  aspect-ratio: 3/4;
+  aspect-ratio: 114.64 / 159.6;
   object-fit: cover;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     width: 114px;
   }
 }
 
-.info-container {
+.info {
   display: flex;
-  flex-direction: column;
-  padding: $space-4 $space-16 $space-16 $space-16;
-  gap: $space-8;
   flex: 1;
+  flex-direction: column;
+  gap: $space-8;
   min-width: 0;
+  padding: $space-4 $space-24 $space-16 $space-16;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     justify-content: space-between;
+    padding-left: $space-24;
   }
 }
 
-.product-details {
+.details {
   display: flex;
   flex-direction: column;
-  @include font-14;
   min-width: 0;
 
-  @media (min-width: 768px) {
+  @include font-14;
+
+  @include mediaQuery(s) {
     @include font-16;
   }
 }
 
-.product-name {
+.brandName,
+.productName,
+.attribute {
   margin: 0;
-  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.brand-name {
+.brandName {
   @include font-14-b;
-  margin: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     @include font-16-b;
   }
 }
@@ -75,18 +73,12 @@
   gap: $space-4;
 }
 
-.attribute {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.actions-container {
+.actions {
   display: flex;
   flex-direction: column;
   gap: $space-8;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
@@ -94,34 +86,56 @@
   }
 }
 
-.actions {
+.quantity {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
   margin: $space-16 0;
 }
 
-.price-container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $space-8;
-  @include font-12-b;
+.quantitySelect {
+  width: 79px;
+  height: 26px;
+  padding: 0 $space-24 0 calc($space-8 - 1px);
+  border: 1px solid $grey-1;
+  border-radius: 0;
+  background-color: $white;
+  appearance: none;
+  cursor: pointer;
+
+  @include font-14-b;
+}
+
+.quantityIcon {
+  position: absolute;
+  right: $space-8;
+  width: 10px;
+  pointer-events: none;
+}
+
+.price {
   align-self: flex-start;
 
-  @media (min-width: 768px) {
+  @include font-14-b;
+
+  @include mediaQuery(s) {
     align-self: flex-end;
-    @include font-14-b;
+
+    @include font-16-b;
   }
 }
 
-.remove-button {
-  background: none;
-  border: none;
-  cursor: pointer;
+.removeButton {
   position: absolute;
-  padding: $space-8 0 $space-8 $space-8;
   top: 0;
-  right: $space-8;
+  right: 0;
+  padding: 0 0 $space-8 $space-8;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
 
-  > img {
-    width: 12px;
-  }
+.removeIcon {
+  width: 10px;
 }

@@ -1,15 +1,15 @@
 @use "@/index.module.scss" as *;
 
 .swatch {
+  flex-shrink: 0;
   width: $space-16;
   height: $space-16;
-  border-radius: 50%;
-  border: 1px solid $grey-3;
-  cursor: pointer;
   padding: 0;
-  flex-shrink: 0;
+  border: 1px solid $grey-3;
+  border-radius: 50%;
+  cursor: pointer;
 
-  @media (min-width: 768px) {
+  @include mediaQuery(s) {
     width: $space-24;
     height: $space-24;
   }

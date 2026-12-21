@@ -1,19 +1,20 @@
-import { forwardRef } from "react";
-import ProductTileHorizontal, { type Props as HorizontalProps } from "./ProductTileHorizontal";
-import ProductTileVertical, { type Props as VerticalProps } from "./ProductTileVertical";
+import ProductTileHorizontal from "./ProductTileHorizontal";
+import ProductTileVertical from "./ProductTileVertical";
 
-type Props = {
-	variant?: "vertical" | "horizontal";
-} & (VerticalProps | HorizontalProps);
+type Props =
+	| ({ variant: "horizontal" } & React.ComponentProps<typeof ProductTileHorizontal>)
+	| ({ variant?: "vertical" } & React.ComponentProps<typeof ProductTileVertical>);
 
-const ProductTile = forwardRef<HTMLAnchorElement | HTMLDivElement, Props>((props, ref) => {
-	const { variant = "vertical", ...rest } = props;
+const ProductTile = (props: Props) => {
+	if (props.variant === "horizontal") {
+		const { variant, ...horizontalProps } = props;
 
-	if (variant === "horizontal") {
-		return <ProductTileHorizontal ref={ref as React.ForwardedRef<HTMLDivElement>} {...(rest as HorizontalProps)} />;
+		return <ProductTileHorizontal {...horizontalProps} />;
 	}
 
-	return <ProductTileVertical ref={ref as React.ForwardedRef<HTMLAnchorElement>} {...(rest as VerticalProps)} />;
-});
+	const { variant, ...verticalProps } = props;
+
+	return <ProductTileVertical {...verticalProps} />;
+};
 
 export default ProductTile;

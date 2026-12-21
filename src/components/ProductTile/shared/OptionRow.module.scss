@@ -1,0 +1,48 @@
+@use "@/index.module.scss" as *;
+
+.wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  overflow: hidden;
+
+  @include mediaQuery(s) {
+    gap: $space-8;
+  }
+}
+
+.expanded {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.measure {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  flex-wrap: wrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.more {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  white-space: nowrap;
+  cursor: pointer;
+
+  @include font-8-b;
+
+  @include mediaQuery(s) {
+    @include font-10-b;
+  }
+}

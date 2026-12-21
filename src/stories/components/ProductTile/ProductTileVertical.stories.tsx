@@ -1,7 +1,36 @@
-import { useEffect, useState } from "react";
-import ProductTileVertical, { type ColorOption } from "@/components/ProductTile/ProductTileVertical";
+import { useState } from "react";
+import ProductTileVertical from "@/components/ProductTile/ProductTileVertical";
 import type { StoryMeta } from "@/types";
 import styles from "./ProductTileVertical.stories.module.scss";
+
+const colorOptions = [
+	{
+		color: "#b9e2c7",
+		imageUrl:
+			"https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
+		label: "Light green",
+	},
+	{
+		color: "#d82c2c",
+		imageUrl:
+			"https://images.blue-tomato.com/is/image/bluetomato/305499893_front.jpg-_qLzp3poLa1PJumH0qlPu758kpM/305499893+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
+		label: "Red",
+	},
+	{
+		color: "#333333",
+		imageUrl:
+			"https://images.blue-tomato.com/is/image/bluetomato/305499888_front.jpg-GbAxvgmiMiE3lxT-EuzKswZjQpg/305499888+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
+		label: "Black",
+	},
+	{
+		color: "#ffffff",
+		imageUrl:
+			"https://images.blue-tomato.com/is/image/bluetomato/305499883_front.jpg-1AnoaRYeyR_DN2YL2w8iDGPNCA4/305499883+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
+		label: "White",
+	},
+];
+
+const sizeLabels = ["145", "148", "149", "152", "153W", "154", "155W", "156", "158W", "159"];
 
 const Docs: StoryMeta<typeof ProductTileVertical> = {
 	title: "BLUETO/components/ProductTile/Vertical",
@@ -13,320 +42,133 @@ const Docs: StoryMeta<typeof ProductTileVertical> = {
 	),
 	args: {
 		brandName: "Patagonia",
-		productName: "P-6 Logo Responsibili T-Shirt",
-		price: 80.95,
+		href: "#",
+		imageAlt: "A man wearing a light green Patagonia t-shirt",
 		imageUrl:
 			"https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-		imageAlt: "A man wearing a light green Patagonia t-shirt",
-		href: "#",
+		price: "€ 80,95",
+		productName: "P-6 Logo Responsibili T-Shirt",
 	},
 	parameters: {
 		links: {
-			confluence: "...",
-			figma: "...",
+			confluence: "5IFJZQ",
+			figma: "rUIq4O2W7nCzofq3nFoURP/BLUETO-Components?node-id=1973-126",
 		},
 	},
 };
 
-export default Docs;
+const Default: StoryMeta<typeof ProductTileVertical> = {};
 
-export const Default: StoryMeta<typeof ProductTileVertical> = {};
+const MultipleProductsGrid: StoryMeta<typeof ProductTileVertical> = {
+	render: (props) => {
+		const [wishlist, setWishlist] = useState(["Chase T-Shirt"]);
+		const [activeColor, setActiveColor] = useState(colorOptions[0]);
+		const tiles = [
+			{
+				flags: [
+					{ label: "New", type: "default" as const },
+					{ label: "-10%", type: "sale" as const },
+				],
+				productName: "Chase T-Shirt",
+				salePrice: "€ 72,85",
+			},
+			{
+				colors: colorOptions.map((option) => ({
+					...option,
+					active: option === activeColor,
+					onClick: () => setActiveColor(option),
+				})),
+				imageUrl: activeColor.imageUrl,
+				productName: "Responsibili-Tee",
+			},
+			{ productName: "Classic Dot Tee", sizes: sizeLabels.map((label) => ({ label })) },
+			{ flags: [{ label: "Special Edition", type: "special" as const }], productName: "Off The Wall Tee" },
+		];
 
-export const WithSale: StoryMeta<typeof ProductTileVertical> = {
-	args: {
-		salePrice: 70.95,
-		flags: [{ label: "-12%", type: "sale" }],
+		return (
+			<div className={styles.gridContainer}>
+				{tiles.map((tile) => (
+					<ProductTileVertical
+						key={tile.productName}
+						{...props}
+						{...tile}
+						onWishlistClick={() =>
+							setWishlist(
+								wishlist.includes(tile.productName)
+									? wishlist.filter((productName) => productName !== tile.productName)
+									: [...wishlist, tile.productName],
+							)
+						}
+						wishlistActive={wishlist.includes(tile.productName)}
+					/>
+				))}
+			</div>
+		);
 	},
 };
 
-export const WithFlags: StoryMeta<typeof ProductTileVertical> = {
+const Wishlist: StoryMeta<typeof ProductTileVertical> = {
+	render: (props) => {
+		const [isActive, setIsActive] = useState(false);
+
+		return (
+			<div className={styles.wrapper}>
+				<ProductTileVertical {...props} onWishlistClick={() => setIsActive(!isActive)} wishlistActive={isActive} />
+			</div>
+		);
+	},
+};
+
+const WithColors: StoryMeta<typeof ProductTileVertical> = {
+	render: (props) => {
+		const [activeColor, setActiveColor] = useState(colorOptions[0]);
+
+		return (
+			<div className={styles.wrapper}>
+				<ProductTileVertical
+					{...props}
+					colors={colorOptions.map((option) => ({
+						...option,
+						active: option === activeColor,
+						onClick: () => setActiveColor(option),
+					}))}
+					imageUrl={activeColor.imageUrl}
+				/>
+			</div>
+		);
+	},
+	args: {
+		flags: [{ label: "-12%", type: "sale" }],
+		salePrice: "€ 70,95",
+	},
+};
+
+const WithFlags: StoryMeta<typeof ProductTileVertical> = {
 	args: {
 		flags: [
 			{ label: "Neu", type: "default" },
 			{ label: "-20%", type: "sale" },
-			{ label: "Flag with long text test", type: "special" },
 			{ label: "Special Edition", type: "special" },
 		],
 	},
 };
 
-export const WithColors: StoryMeta<typeof ProductTileVertical> = {
+const WithSale: StoryMeta<typeof ProductTileVertical> = {
 	args: {
-		salePrice: 70.95,
 		flags: [{ label: "-12%", type: "sale" }],
-		colors: [
-			{
-				color: "#d82c2c",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499893_front.jpg-_qLzp3poLa1PJumH0qlPu758kpM/305499893+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{
-				color: "#333333",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{
-				color: "#ffffff",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499888_front.jpg-GbAxvgmiMiE3lxT-EuzKswZjQpg/305499888+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{
-				color: "#b9e2c7",
-				active: true,
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499883_front.jpg-1AnoaRYeyR_DN2YL2w8iDGPNCA4/305499883+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{ color: "#000", imageUrl: "https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg" },
-			{ color: "#555", imageUrl: "https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg" },
-			{ color: "#aaa", imageUrl: "https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg" },
-		],
-	},
-	render: (args) => {
-		const [colors, setColors] = useState<ColorOption[]>(args.colors || []);
-		const initialImage = colors.find((c) => c.active)?.imageUrl ?? args.imageUrl;
-		const [currentImageUrl, setCurrentImageUrl] = useState<string>(initialImage);
-
-		const handleColorClick = (clickedIndex: number) => {
-			const newColors = colors.map((color, index) => ({
-				...color,
-				active: index === clickedIndex,
-			}));
-			setColors(newColors);
-			setCurrentImageUrl(newColors[clickedIndex].imageUrl);
-		};
-
-		const colorsWithHandlers = colors.map((c, i) => ({
-			...c,
-			onClick: () => handleColorClick(i),
-		}));
-
-		return (
-			<div className={styles.wrapper}>
-				<ProductTileVertical {...args} imageUrl={currentImageUrl} colors={colorsWithHandlers} />
-			</div>
-		);
+		salePrice: "€ 70,95",
 	},
 };
 
-export const WithSizes: StoryMeta<typeof ProductTileVertical> = {
+const WithSizes: StoryMeta<typeof ProductTileVertical> = {
 	args: {
 		brandName: "Santa Cruz",
-		productName: "Jordan Small Pro 2023 Snowboard",
-		price: 569.95,
-		imageUrl:
-			"https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
 		imageAlt: "A Santa Cruz snowboard with custom graphics",
-		sizes: [
-			{ label: "145" },
-			{ label: "148" },
-			{ label: "149" },
-			{ label: "152" },
-			{ label: "153W" },
-			{ label: "154" },
-			{ label: "155W" },
-			{ label: "156" },
-			{ label: "158W" },
-			{ label: "159" },
-		],
-	},
-	render: (args) => {
-		const safeSizes = args.sizes ?? [];
-		const [sizes, setSizes] = useState(safeSizes);
-
-		useEffect(() => {
-			setSizes(args.sizes ?? []);
-		}, [args.sizes]);
-
-		const handleSizeClick = (clickedIndex: number) => {
-			const newSizes = sizes.map((size, index) => ({
-				...size,
-				active: index === clickedIndex && !size.disabled,
-			}));
-			setSizes(newSizes);
-		};
-
-		const sizesWithHandlers = sizes.map((s, i) => ({
-			...s,
-			onClick: () => handleSizeClick(i),
-		}));
-
-		return (
-			<div className={styles.wrapper}>
-				<ProductTileVertical {...args} sizes={sizesWithHandlers} />
-			</div>
-		);
+		price: "€ 569,95",
+		productName: "Jordan Small Pro 2023 Snowboard",
+		sizes: sizeLabels.map((label) => ({ label })),
 	},
 };
 
-export const Wishlist: StoryMeta<typeof ProductTileVertical> = {
-	args: {
-		wishlistActive: false,
-	},
-	render: (args) => {
-		const [isActive, setIsActive] = useState(!!args.wishlistActive);
-
-		useEffect(() => {
-			setIsActive(!!args.wishlistActive);
-		}, [args.wishlistActive]);
-
-		return (
-			<div className={styles.wrapper}>
-				<ProductTileVertical {...args} wishlistActive={isActive} onWishlistClick={() => setIsActive((prev) => !prev)} />
-			</div>
-		);
-	},
-};
-
-export const MultipleProductsGrid: StoryMeta<typeof ProductTileVertical> = {
-	render: (args) => {
-		const [wishlist, setWishlist] = useState([false, true, false, false]);
-		const toggleWishlist = (idx: number) => {
-			const next = [...wishlist];
-			next[idx] = !next[idx];
-			setWishlist(next);
-		};
-
-		const [tile2Colors, setTile2Colors] = useState<ColorOption[]>([
-			{
-				color: "#333333",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg-D72T_m4XYvxrHJ86-ueTb6DnUss/305499878+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-				active: true,
-			},
-			{
-				color: "#d82c2c",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499893_front.jpg-_qLzp3poLa1PJumH0qlPu758kpM/305499893+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{
-				color: "#ffffff",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499888_front.jpg-GbAxvgmiMiE3lxT-EuzKswZjQpg/305499888+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{
-				color: "#b9e2c7",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499883_front.jpg-1AnoaRYeyR_DN2YL2w8iDGPNCA4/305499883+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{ color: "#555", imageUrl: "https://images.blue-tomato.com/is/image/bluetomato/305499878_front.jpg" },
-			{
-				color: "#ffffff",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499888_front.jpg-GbAxvgmiMiE3lxT-EuzKswZjQpg/305499888+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{
-				color: "#b9e2c7",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499883_front.jpg-1AnoaRYeyR_DN2YL2w8iDGPNCA4/305499883+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-			{
-				color: "#d82c2c",
-				imageUrl:
-					"https://images.blue-tomato.com/is/image/bluetomato/305499893_front.jpg-_qLzp3poLa1PJumH0qlPu758kpM/305499893+front+jpg.jpg?$tsl$&wid=662&hei=882&fit=crop%2C1",
-			},
-		]);
-
-		const [tile2Image, setTile2Image] = useState(tile2Colors.find((c) => c.active)?.imageUrl ?? args.imageUrl);
-
-		const handleColorClick = (clickedIndex: number) => {
-			const updatedColors = tile2Colors.map((color, index) => ({
-				...color,
-				active: index === clickedIndex,
-			}));
-			setTile2Colors(updatedColors);
-			setTile2Image(updatedColors[clickedIndex].imageUrl);
-		};
-
-		const [tile3Sizes, setTile3Sizes] = useState([
-			{ label: "S" },
-			{ label: "M", active: true },
-			{ label: "L" },
-			{ label: "XL" },
-			{ label: "XXL" },
-			{ label: "3XL" },
-		]);
-
-		const handleSizeClick = (idx: number) => {
-			setTile3Sizes(tile3Sizes.map((s, i) => ({ ...s, active: i === idx })));
-		};
-
-		return (
-			<div className={styles.gridContainer}>
-				<ProductTileVertical
-					{...args}
-					brandName="Carhartt WIP"
-					productName="Chase T-Shirt"
-					flags={[
-						{ label: "New", type: "default" },
-						{ label: "-10%", type: "sale" },
-						{ label: "Special Edition", type: "special" },
-					]}
-					wishlistActive={wishlist[0]}
-					onWishlistClick={() => toggleWishlist(0)}
-				/>
-
-				<ProductTileVertical
-					{...args}
-					imageUrl={tile2Image}
-					brandName="Patagonia"
-					productName="Responsibili-Tee"
-					flags={[
-						{ label: "New", type: "default" },
-						{ label: "Special Edition", type: "special" },
-					]}
-					colors={tile2Colors.map((c, i) => ({ ...c, onClick: () => handleColorClick(i) }))}
-					wishlistActive={wishlist[1]}
-					onWishlistClick={() => toggleWishlist(1)}
-				/>
-
-				<ProductTileVertical
-					{...args}
-					brandName="Santa Cruz"
-					productName="Classic Dot Tee"
-					sizes={tile3Sizes.map((s, i) => ({ ...s, onClick: () => handleSizeClick(i) }))}
-					wishlistActive={wishlist[2]}
-					onWishlistClick={() => toggleWishlist(2)}
-				/>
-
-				<ProductTileVertical
-					{...args}
-					brandName="Vans"
-					productName="Off The Wall Tee"
-					wishlistActive={wishlist[3]}
-					onWishlistClick={() => toggleWishlist(3)}
-				/>
-				<ProductTileVertical
-					{...args}
-					imageUrl={tile2Image}
-					brandName="Patagonia"
-					productName="Responsibili-Tee"
-					flags={[
-						{ label: "New", type: "default" },
-						{ label: "Special Edition", type: "special" },
-					]}
-					colors={tile2Colors.map((c, i) => ({ ...c, onClick: () => handleColorClick(i) }))}
-					wishlistActive={wishlist[1]}
-					onWishlistClick={() => toggleWishlist(1)}
-				/>
-
-				<ProductTileVertical
-					{...args}
-					brandName="Santa Cruz"
-					productName="Classic Dot Tee"
-					sizes={tile3Sizes.map((s, i) => ({ ...s, onClick: () => handleSizeClick(i) }))}
-					wishlistActive={wishlist[2]}
-					onWishlistClick={() => toggleWishlist(2)}
-					salePrice={70.95}
-				/>
-				<ProductTileVertical
-					{...args}
-					brandName="Santa Cruz"
-					productName="Classic Dot Tee"
-					wishlistActive={wishlist[3]}
-					onWishlistClick={() => toggleWishlist(3)}
-					salePrice={70.95}
-				/>
-			</div>
-		);
-	},
-};
+export default Docs;
+export { Default, MultipleProductsGrid, Wishlist, WithColors, WithFlags, WithSale, WithSizes };
