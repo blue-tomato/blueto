@@ -4,14 +4,14 @@ import dts from "unplugin-dts/vite";
 import { defineConfig, mergeConfig, type UserConfig } from "vite";
 import { externalizeDeps } from "vite-plugin-externalize-deps";
 import { viteStaticCopy } from "vite-plugin-static-copy";
-import tsconfigPaths from "vite-tsconfig-paths";
+
+const sourceDirectory = resolve(import.meta.dirname, "src");
 
 const config: UserConfig = {
 	css: { modules: { localsConvention: "camelCase" } },
-	plugins: [tsconfigPaths()],
 	resolve: {
 		alias: {
-			"@": resolve(__dirname, "src"),
+			"@": sourceDirectory,
 		},
 	},
 };
@@ -20,7 +20,7 @@ export default defineConfig(
 	mergeConfig(config, {
 		build: {
 			lib: {
-				entry: resolve(__dirname, "src/index.ts"),
+				entry: resolve(sourceDirectory, "index.ts"),
 				formats: ["es"],
 			},
 			outDir: "lib",
@@ -30,7 +30,7 @@ export default defineConfig(
 			externalizeDeps({ deps: false }),
 			libAssetsPlugin({
 				outputPath: (_url, resourcePath) =>
-					`assets/${resourcePath.replace(resolve(__dirname, "src"), "").slice(1).split("/").slice(0, -1).join("/")}`,
+					`assets/${resourcePath.replace(sourceDirectory, "").slice(1).split("/").slice(0, -1).join("/")}`,
 			}),
 			viteStaticCopy({
 				structured: true,
