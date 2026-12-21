@@ -43,5 +43,6 @@ dprint and oxlint settle formatting and lint. Beyond them:
 ## Dependencies
 
 - Vite stays on 7 until `@laynezh/vite-plugin-lib-assets` and `vite-plugin-externalize-deps` support 8, and Storybook's build fails on Vite 8.
+- dprint stays on 0.66.3: 0.67.1 has no `@dprint/darwin-x64` package on npm, which makes `npm ci` fail on every platform.
 - TypeScript stays on 6, because api-extractor, which `unplugin-dts` bundles the declarations with, fails under 7.
 - The CSS ships as `lib/blueto.css`, which consumers import themselves; the JavaScript does not import it.

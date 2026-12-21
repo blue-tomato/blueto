@@ -38,7 +38,7 @@
 		"@storybook/react-vite": "^11.0.7",
 		"@types/react": "^19.3.4",
 		"@types/react-dom": "^19.3.0",
-		"dprint": "0.67.1",
+		"dprint": "0.66.3",
 		"dprint-plugin-malva": "0.16.2",
 		"modern-normalize": "^3.0.1",
 		"oxlint": "1.98.0",
