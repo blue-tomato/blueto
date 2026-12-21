@@ -17,7 +17,7 @@ const Table = ({
 	firstColumnSticky = false,
 	header = true,
 	rows = [],
-	scrollText,
+	scrollText = "Scroll horizontally to see more",
 	...props
 }: Props) => {
 	const [isScrollable, setIsScrollable] = useState(false);
@@ -45,7 +45,7 @@ const Table = ({
 				ref={scrollContainerRef}
 				aria-label={isScrollable ? caption : undefined}
 				className={styles.scrollContainer}
-				role={isScrollable ? "region" : undefined}
+				role={isScrollable && caption ? "region" : undefined}
 				tabIndex={isScrollable ? 0 : undefined}
 			>
 				<table className={styles.table}>
@@ -88,7 +88,7 @@ const Table = ({
 				</table>
 			</div>
 
-			{isScrollable && scrollText && <div className={styles.scrollText}>{scrollText}</div>}
+			{isScrollable && <div className={styles.scrollText}>{scrollText}</div>}
 		</div>
 	);
 };
