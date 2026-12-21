@@ -4,16 +4,14 @@
   display: block;
   width: 100%;
   height: $space-16;
-  background-color: $grey-4;
   border-radius: $space-4;
+  background-color: $grey-4;
   pointer-events: none;
   user-select: none;
 }
 
 .text {
-  width: 100%;
   height: $space-16;
-  border-radius: $space-4;
 }
 
 .circular {
@@ -23,10 +21,28 @@
 }
 
 .rectangular {
-  width: 100%;
   height: auto;
-  aspect-ratio: 3/4;
-  border-radius: $space-4;
+  aspect-ratio: 3 / 4;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: $space-8;
+}
+
+.lastLine {
+  width: 60%;
+}
+
+.pulse {
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+.wave {
+  background: linear-gradient(90deg, $grey-4 25%, $grey-3 50%, $grey-4 75%);
+  background-size: 200% 100%;
+  animation: skeletonWave 1.8s ease-in-out infinite;
 }
 
 .fadeOut {
@@ -37,22 +53,31 @@
   animation: skeletonFadeIn 0.3s ease-out forwards;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .wave,
+  .fadeOut,
+  .content {
+    animation: none;
+  }
+}
+
 @keyframes skeletonFadeOut {
-  0% {
+  from {
     opacity: 1;
   }
 
-  100% {
+  to {
     opacity: 0;
   }
 }
 
 @keyframes skeletonFadeIn {
-  0% {
+  from {
     opacity: 0;
   }
 
-  100% {
+  to {
     opacity: 1;
   }
 }
@@ -71,22 +96,12 @@
   }
 }
 
-.pulse {
-  animation: skeletonPulse 1.5s ease-in-out infinite;
-}
-
 @keyframes skeletonWave {
-  0% {
+  from {
     background-position: -200% 0;
   }
 
-  100% {
+  to {
     background-position: 200% 0;
   }
-}
-
-.wave {
-  background: linear-gradient(90deg, $grey-4 25%, $grey-3 50%, $grey-4 75%);
-  background-size: 200% 100%;
-  animation: skeletonWave 1.8s ease-in-out infinite;
 }

@@ -7,12 +7,6 @@
   max-width: 400px;
 }
 
-.row {
-  display: flex;
-  gap: $space-16;
-  align-items: center;
-}
-
 .productTile {
   display: flex;
   flex-direction: column;
@@ -20,9 +14,9 @@
 }
 
 .label {
-  @include font-12($grey-2);
-
   margin-bottom: $space-8;
+
+  @include font-12($grey-2);
 }
 
 .gridMobile {
@@ -37,19 +31,6 @@
   grid-template-columns: repeat(4, 1fr);
   gap: $space-48 $space-16;
   max-width: 1280px;
-}
-
-.gridResponsive {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $space-16;
-  width: 100%;
-  max-width: 1280px;
-
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(4, 1fr);
-    gap: $space-48 $space-16;
-  }
 }
 
 .section {
