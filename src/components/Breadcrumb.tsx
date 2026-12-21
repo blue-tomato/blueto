@@ -1,41 +1,32 @@
-import { forwardRef } from "react";
 import styles from "./Breadcrumb.module.scss";
 import Icon from "./Icon";
 
-type BreadcrumbItem = {
-	href: string;
-	isLast?: boolean;
-	text: string;
-};
-
-const BreadcrumbItem = ({ href, isLast, text }: BreadcrumbItem) => (
-	<li className={styles.item} area-current={isLast ? "page" : undefined}>
-		<a href={href}>{text}</a>
-
-		{!isLast && <Icon className={styles.icon} icon="functional.arrowrightDefaultBlack" />}
-	</li>
-);
-
-type Props = React.HTMLAttributes<HTMLElement> & {
+type Props = React.ComponentProps<"nav"> & {
 	breadcrumbs?: {
 		href: string;
 		text: string;
 	}[];
+	navigationText?: string;
 };
 
-const Breadcrumb = forwardRef<HTMLElement, Props>(({ breadcrumbs, ...props }, ref) => (
-	<nav ref={ref} aria-label="breadcrumb" {...props}>
+const Breadcrumb = ({ breadcrumbs = [], navigationText = "Breadcrumb", ...props }: Props) => (
+	<nav aria-label={navigationText} {...props}>
 		<ol className={styles.list}>
-			{breadcrumbs?.map((item, index) => (
-				<BreadcrumbItem
-					key={item.href + item.text}
-					href={item.href}
-					text={item.text}
-					isLast={index === breadcrumbs.length - 1}
-				/>
-			))}
+			{breadcrumbs.map((breadcrumb, index) => {
+				const isLast = index === breadcrumbs.length - 1;
+
+				return (
+					<li key={breadcrumb.href + breadcrumb.text} className={styles.item}>
+						<a aria-current={isLast ? "page" : undefined} className={styles.link} href={breadcrumb.href}>
+							{breadcrumb.text}
+						</a>
+
+						{!isLast && <Icon className={styles.icon} icon="functional.arrowrightDefaultBlack" />}
+					</li>
+				);
+			})}
 		</ol>
 	</nav>
-));
+);
 
 export default Breadcrumb;
